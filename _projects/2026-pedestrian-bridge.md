@@ -182,3 +182,121 @@ $$
 Both supports carry equal vertical reactions due to the symmetry of the bridge geometry and pedestrian loading.
 
 At this stage, I have not included the weight of the structural members. Once the material and member dimensions are selected, their weight will be incorporated into the joint loads and the structural analysis will be repeated.
+
+## Internal Member Forces
+
+After determining the support reactions, I used the method of joints to calculate the axial forces throughout the truss. I initially assumed that each unknown member was in tension, with positive results indicating tension and negative results indicating compression.
+
+From the geometry of the diagonal members,
+
+$$
+\begin{aligned}
+\cos\theta&=\frac{2}{3.2016}=0.6247\\
+\sin\theta&=\frac{2.5}{3.2016}=0.7809
+\end{aligned}
+$$
+
+I started at joint A since it only had two unknown member forces. Applying horizontal and vertical equilibrium gives
+
+$$
+\begin{aligned}
+\sum F_x&=F_{AB}=0\\
+\sum F_y&=7.50-1.25+F_{AH}=0\\
+F_{AH}&=-6.25\ \mathrm{kN}
+\end{aligned}
+$$
+
+Using the known force in member AH, I moved to joint H and determined the forces in the first diagonal and top chord member.
+
+$$
+\begin{aligned}
+\sum F_y&=6.25-F_{HB}\sin\theta=0\\
+F_{HB}&=\frac{6.25}{0.7809}\\
+&=8.004\ \mathrm{kN}\\[8pt]
+\sum F_x&=F_{HI}+F_{HB}\cos\theta=0\\
+F_{HI}&=-5.00\ \mathrm{kN}
+\end{aligned}
+$$
+
+At joint B,
+
+$$
+\begin{aligned}
+\sum F_x&=F_{BC}-F_{HB}\cos\theta=0\\
+F_{BC}&=5.00\ \mathrm{kN}\\[8pt]
+\sum F_y&=F_{BI}+6.25-2.50=0\\
+F_{BI}&=-3.75\ \mathrm{kN}
+\end{aligned}
+$$
+
+Continuing to joint I,
+
+$$
+\begin{aligned}
+\sum F_y&=3.75-F_{IC}\sin\theta=0\\
+F_{IC}&=4.802\ \mathrm{kN}\\[8pt]
+\sum F_x&=5+F_{IJ}+F_{IC}\cos\theta=0\\
+F_{IJ}&=-8.00\ \mathrm{kN}
+\end{aligned}
+$$
+
+At joint C,
+
+$$
+\begin{aligned}
+\sum F_x&=-5+F_{CD}-F_{IC}\cos\theta=0\\
+F_{CD}&=8.00\ \mathrm{kN}\\[8pt]
+\sum F_y&=F_{CJ}+3.75-2.50=0\\
+F_{CJ}&=-1.25\ \mathrm{kN}
+\end{aligned}
+$$
+
+At joint J,
+
+$$
+\begin{aligned}
+\sum F_y&=1.25-F_{JD}\sin\theta=0\\
+F_{JD}&=1.601\ \mathrm{kN}\\[8pt]
+\sum F_x&=8+F_{JK}+F_{JD}\cos\theta=0\\
+F_{JK}&=-9.00\ \mathrm{kN}
+\end{aligned}
+$$
+
+Finally, at joint D, the vertical components of the two diagonal forces balance the applied pedestrian load.
+
+$$
+\begin{aligned}
+\sum F_y&=F_{DK}+2(1.25)-2.50=0\\
+F_{DK}&=0
+\end{aligned}
+$$
+
+Since the geometry and pedestrian loading are symmetrical, I used the corresponding member forces from the left half of the truss to determine those on the right half.
+
+<!-- Insert whiteboard member force calculations here. -->
+
+| Members | Axial force (kN) | Behavior |
+|---|---:|---|
+| AB, FG | 0 | Zero force |
+| BC, EF | 5.000 | Tension |
+| CD, DE | 8.000 | Tension |
+| HI, MN | −5.000 | Compression |
+| IJ, LM | −8.000 | Compression |
+| JK, KL | −9.000 | Compression |
+| AH, GN | −6.250 | Compression |
+| BI, FM | −3.750 | Compression |
+| CJ, EL | −1.250 | Compression |
+| DK | 0 | Zero force |
+| HB, NF | 8.004 | Tension |
+| IC, ME | 4.802 | Tension |
+| JD, LD | 1.601 | Tension |
+
+<!-- Insert complete member force diagram here. -->
+
+The force distribution was consistent with my reasoning for selecting the Pratt truss. All of the diagonal members experience tension, while the top chord and most vertical members experience compression.
+
+The largest compressive force occurs in the two central top chord members at 9 kN. These members will require particular consideration during the buckling analysis. The largest tensile force occurs in the outer diagonal members at approximately 8.004 kN.
+
+Three members experience zero axial force under the specified pedestrian loading. However, I retained these members to preserve the geometry and stability of the truss and to account for the additional forces that may arise when structural self weight is included.
+
+These results represent the initial analysis without the weight of the structural members.
