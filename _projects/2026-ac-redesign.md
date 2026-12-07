@@ -138,13 +138,14 @@ Now, unlike the ideal outlet, the actual compressor outlet falls in the superhea
 
 This table summarizes the states used for the remainder of the analysis.
 
-| State | Pressure (bar abs.) | Temperature or Phase | Enthalpy (kJ/kg) |
-|---|---:|---|---:|
-| 1 | 3.73075 | 5°C, saturated vapor | 366.52 |
-| 2s | 13.023 | 50°C, liquid and vapor mixture | 388.59 |
-| 2 | 13.023 | Superheated vapor | 395.94 |
-| 3 | 13.023 | 50°C, saturated liquid | 269.85 |
-| 4 | 3.73075 | 5°C, liquid and vapor mixture | 269.85 |
+| State | Pressure (bar abs.) | Temperature or Phase | Enthalpy (kJ/kg) | Entropy (kJ/kg·K) | Specific Volume (m³/kg) |
+|---|---:|---|---:|---:|---:|
+| 1 | 3.73075 | 5°C, saturated vapor | 366.52 | 1.5987 | 0.048235 |
+| 2s | 13.023 | 50°C, liquid and vapor mixture | 388.59 | 1.5987 | N/A |
+| 2 | 13.023 | Superheated vapor | 395.94 | N/A | N/A |
+| 3 | 13.023 | 50°C, saturated liquid | 269.85 | N/A | N/A |
+| 4 | 3.73075 | 5°C, liquid and vapor mixture | 269.85 | N/A | N/A |
+
 
 The compressor inlet entropy is 1.5987 kJ/(kg·K), and its specific volume is 0.048235 m³/kg. The calculated vapor qualities at states 2s and 4 are 0.97222 and 0.39585, respectively.
 
