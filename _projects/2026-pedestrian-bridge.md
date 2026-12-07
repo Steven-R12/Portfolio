@@ -108,3 +108,77 @@ $$
 Together with the triangulated geometry and the pin and roller supports, this confirms that the proposed truss is stable in its plane and statically determinate. The member forces can therefore be calculated using the equations of static equilibrium.
 
 This geometry serves as the baseline for my structural analysis. The final member dimensions and truss height will depend on the strength, buckling, deflection and weight calculations.
+
+## Loading and Support Reactions
+
+Before calculating the internal forces in each member, I needed to determine how the pedestrian load would be distributed throughout the bridge.
+
+Since the bridge consists of two identical longitudinal trusses, I assumed that each truss carries half of the total pedestrian load.
+
+$$
+W_{\mathrm{truss}}=\frac{30}{2}=15\ \mathrm{kN}
+$$
+
+This gives a uniformly distributed load of
+
+$$
+w=\frac{15}{12}=1.25\ \mathrm{kN/m}
+$$
+
+For the structural analysis, I assumed that the pedestrian deck transfers its load directly to the bottom chord joints. Each interior joint carries the load from a 2 m section of the deck, while the end joints each carry the load from a 1 m section.
+
+$$
+\begin{aligned}
+F_{\mathrm{interior}}&=1.25(2)=2.50\ \mathrm{kN}\\[8pt]
+F_{\mathrm{end}}&=1.25(1)=1.25\ \mathrm{kN}
+\end{aligned}
+$$
+
+| Joint | Position (m) | Applied vertical load (kN) |
+|---|---:|---:|
+| A | 0 | 1.25 |
+| B | 2 | 2.50 |
+| C | 4 | 2.50 |
+| D | 6 | 2.50 |
+| E | 8 | 2.50 |
+| F | 10 | 2.50 |
+| G | 12 | 1.25 |
+| Total | | 15.00 |
+
+<!-- Insert free body diagram photograph here. -->
+
+With the external loads established, I applied the equations of static equilibrium to determine the support reactions.
+
+Since there are no external horizontal forces,
+
+$$
+\sum F_x=0
+\qquad
+A_x=0
+$$
+
+Taking moments about the pin support at A,
+
+$$
+\begin{aligned}
+\sum M_A={}&12G_y-2.5(2)-2.5(4)\\
+&-2.5(6)-2.5(8)-2.5(10)\\
+&-1.25(12)=0\\[8pt]
+12G_y&=90\\
+G_y&=7.50\ \mathrm{kN}
+\end{aligned}
+$$
+
+Using vertical equilibrium,
+
+$$
+\begin{aligned}
+\sum F_y&=0\\
+A_y+G_y-15&=0\\
+A_y&=7.50\ \mathrm{kN}
+\end{aligned}
+$$
+
+Both supports carry equal vertical reactions due to the symmetry of the bridge geometry and pedestrian loading.
+
+At this stage, I have not included the weight of the structural members. Once the material and member dimensions are selected, their weight will be incorporated into the joint loads and the structural analysis will be repeated.
