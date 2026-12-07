@@ -4,11 +4,16 @@ title: "Automobile Air Conditioning Redesign"
 description: "Evaluating the performance of R-1234yf as a replacement for R-134a."
 year: 2026
 tags: [Thermodynamics, Automotive Engineering]
+image: "/assets/images/ac-redesign/Overview.jpeg"
 ---
 
 As part of my thermodynamics coursework at Cornell University, I was tasked with redesigning an automobile air conditioning system to operate with R-1234yf instead of R-134a. The goal was to determine how changing the refrigerant would affect the system's performance without compromising its cooling capacity.
 
 The system operates on a conventional vapor-compression refrigeration cycle consisting of a compressor, condenser, expansion valve, and evaporator.
+
+![Refrigeration cycle]({{ '/assets/images/ac-redesign/Cycle.jpeg' | relative_url }})
+
+*Figure 1. Schematic of the R-1234yf vapor-compression refrigeration cycle.*
 
 ## Design Constraints
 
@@ -65,6 +70,10 @@ Although the operating temperatures remain unchanged, the replacement refrigeran
 | Evaporator pressure (bar abs.) | 3.626 | 3.73075 |
 | Condenser pressure (bar abs.) | 13.189 | 13.023 |
 | Pressure ratio | 3.64 | 3.491 |
+
+![Operating pressure calculations]({{ '/assets/images/ac-redesign/Operating%20Pressure%20Calculations.jpeg' | relative_url }})
+
+*Figure 2. Hand calculations of the operating pressures and compressor pressure ratio.*
 
 ### Determining the Refrigerant Properties
 
@@ -144,7 +153,9 @@ The resulting thermodynamic states are summarized below.
 
 The compressor inlet specific volume is 0.048235 m³/kg, and its entropy is 1.5987 kJ/(kg·K). These state properties establish the basis for the subsequent system performance calculations.
 
-<!-- Insert Part B whiteboard photographs here. -->
+![Thermodynamic state properties]({{ '/assets/images/ac-redesign/State%20Properties.jpeg' | relative_url }})
+
+*Figure 3. Refrigerant state calculations and preliminary T-s diagram.*
 
 ## System Performance
 
@@ -221,7 +232,9 @@ The calculated performance quantities are summarized below.
 
 These results provide the basis for evaluating whether the original air conditioning components can maintain the required cooling capacity after the refrigerant conversion.
 
-<!-- Insert Part C whiteboard photographs here. -->
+![System performance calculations]({{ '/assets/images/ac-redesign/System%20Performance.jpeg' | relative_url }})
+
+*Figure 4. System performance calculations and overall energy balance.*
 
 ## Evaluating the Refrigerant Conversion
 
@@ -299,7 +312,9 @@ $$
 \end{aligned}
 $$
 
-<!-- Insert Part D whiteboard photograph here. -->
+![Refrigerant comparison]({{ '/assets/images/ac-redesign/refrigerant%20comparison.jpeg' | relative_url }})
+
+*Figure 5. Comparison of the R-134a and R-1234yf refrigeration systems.*
 
 ## Results
 
