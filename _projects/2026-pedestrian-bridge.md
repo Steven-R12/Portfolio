@@ -407,3 +407,104 @@ Material property references:
 [Steel Tube Institute, ASTM A500 Structural Tubing](https://steeltubeinstitute.org/resources/astm-a500/)
 
 [ASM Material Data Sheet, Aluminum 6061-T6](https://asm.matweb.com/search/SpecificMaterial.asp?bassnum=MA6061T6)
+
+## Vertical Deflection
+
+Apart from ensuring that the members do not yield or buckle, I also needed to determine whether the bridge would deflect excessively under the applied load. The maximum allowable vertical deflection for this project is 25 mm.
+
+I used the unit load method to calculate the vertical displacement at the center of the bridge. This involves removing the actual loads and applying a virtual unit load in the direction of the displacement being investigated.
+
+I applied a downward virtual load of 1 kN at joint D. Since this joint is located at the center of the span, the virtual support reactions are equal.
+
+$$
+\begin{aligned}
+\sum M_A&=12G_y'-1(6)=0\\
+G_y'&=0.5\ \mathrm{kN}\\
+A_y'&=0.5\ \mathrm{kN}
+\end{aligned}
+$$
+
+I repeated the method of joints using these virtual reactions. For example, at joint A,
+
+$$
+\begin{aligned}
+n_{AB}&=0\\
+0.5+n_{AH}&=0\\
+n_{AH}&=-0.5
+\end{aligned}
+$$
+
+Moving to joint H,
+
+$$
+\begin{aligned}
+0.5-n_{HB}\sin\theta&=0\\
+n_{HB}&=\frac{0.5}{0.7809}=0.6403\\
+n_{HI}&=-0.6403(0.6247)=-0.4
+\end{aligned}
+$$
+
+The virtual member forces are normalized by the applied unit load. I then used the actual and normalized virtual member forces to calculate the displacement.
+
+$$
+\delta_D=\sum_{i=1}^{25}
+\frac{N_i n_i L_i}{E_i A_i}
+$$
+
+Here, N represents the actual axial member force, n represents the normalized virtual member force, L is the member length, E is the elastic modulus and A is the cross sectional area.
+
+Since all members in my initial design have the same material and cross sectional area, the expression can be simplified to
+
+$$
+\delta_D=\frac{1}{EA}\sum N_i n_i L_i
+$$
+
+<!-- Insert virtual load diagram and whiteboard calculations here. -->
+
+| Members | N (kN) | n | Length (m) | Total NnL (kN·m) |
+|---|---:|---:|---:|---:|
+| AB, FG | 0 | 0 | 2.0 | 0 |
+| BC, EF | 5.000 | 0.4 | 2.0 | 8.000 |
+| CD, DE | 8.000 | 0.8 | 2.0 | 25.600 |
+| HI, MN | −5.000 | −0.4 | 2.0 | 8.000 |
+| IJ, LM | −8.000 | −0.8 | 2.0 | 25.600 |
+| JK, KL | −9.000 | −1.2 | 2.0 | 43.200 |
+| AH, GN | −6.250 | −0.5 | 2.5 | 15.625 |
+| BI, FM | −3.750 | −0.5 | 2.5 | 9.375 |
+| CJ, EL | −1.250 | −0.5 | 2.5 | 3.125 |
+| DK | 0 | 0 | 2.5 | 0 |
+| HB, NF | 8.004 | 0.6403 | 3.2016 | 32.816 |
+| IC, ME | 4.802 | 0.6403 | 3.2016 | 19.690 |
+| JD, LD | 1.601 | 0.6403 | 3.2016 | 6.563 |
+| Total | | | | 197.594 |
+
+The last column accounts for the number of members in each symmetrical pair.
+
+For example, the contribution from members JK and KL is
+
+$$
+2(-9)(-1.2)(2)=43.2\ \mathrm{kN\cdot m}
+$$
+
+Substituting the elastic modulus and cross sectional area of the selected steel members gives
+
+$$
+\begin{aligned}
+\delta_D&=\frac{197.594\times10^3}
+{(200\times10^9)(564\times10^{-6})}\\[8pt]
+&=0.00175172\ \mathrm{m}\\[8pt]
+&=1.752\ \mathrm{mm}
+\end{aligned}
+$$
+
+The resulting displacement is downward and is approximately 7% of the maximum allowable deflection.
+
+| Parameter | Value |
+|---|---:|
+| Calculated vertical deflection | 1.752 mm |
+| Maximum allowable deflection | 25 mm |
+| Percentage of allowable deflection | 7.01% |
+
+The initial bridge design is considerably stiffer than required under the pedestrian load. Combined with the large factors of safety obtained in the stress and buckling analysis, this suggests that the structure could be made lighter by reducing the cross sectional dimensions of selected members.
+
+These results do not yet account for the weight of the structural members. The deflection will be recalculated after including self weight and selecting the final member dimensions.
