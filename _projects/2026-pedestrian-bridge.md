@@ -300,3 +300,110 @@ The largest compressive force occurs in the two central top chord members at 9 k
 Three members experience zero axial force under the specified pedestrian loading. However, I retained these members to preserve the geometry and stability of the truss and to account for the additional forces that may arise when structural self weight is included.
 
 These results represent the initial analysis without the weight of the structural members.
+
+
+## Material and Cross Section Selection
+
+When selecting a material for the bridge, I considered both structural steel and aluminum. Although aluminum has a significantly lower density, steel has a higher elastic modulus, which is beneficial when trying to limit deflection and prevent compression members from buckling.
+
+| Material property | ASTM A500 Grade C steel | 6061-T6 aluminum |
+|---|---:|---:|
+| Elastic modulus (GPa) | 200 | 69 |
+| Yield strength (MPa) | 345 | 276 (typical) |
+| Density (kg/m³) | 7850 | 2700 |
+
+I selected structural steel for my initial design. Instead of using solid bars, I decided to use square hollow sections because they distribute material away from the central axis of the member, providing greater resistance to buckling for a given amount of material.
+
+For my first design iteration, I used the same cross section for every member. The outer dimensions are 50 mm by 50 mm with a wall thickness of 3 mm.
+
+<!-- Insert cross section drawing here. -->
+
+Using an idealized square tube with sharp corners, the cross sectional area and second moment of area are
+
+$$
+\begin{aligned}
+A&=b^2-(b-2t)^2\\
+&=50^2-44^2\\
+&=564\ \mathrm{mm^2}\\[12pt]
+I&=\frac{b^4-(b-2t)^4}{12}\\
+&=\frac{50^4-44^4}{12}\\
+&=208492\ \mathrm{mm^4}
+\end{aligned}
+$$
+
+## Stress and Buckling Analysis
+
+From the member force analysis, the largest axial force occurs in the central top chord members JK and KL. Both members experience a compressive force of 9 kN.
+
+I used this force to determine the maximum normal stress in the initial design.
+
+$$
+\begin{aligned}
+|\sigma_{\max}|&=\frac{|F_{\max}|}{A}\\
+&=\frac{9000}{564}\\
+&=15.96\ \mathrm{MPa}
+\end{aligned}
+$$
+
+Comparing this stress with the yield strength of the selected material gives
+
+$$
+FS_y=\frac{\sigma_y}{|\sigma_{\max}|}
+=\frac{345}{15.96}
+=21.62
+$$
+
+Although the stress is considerably below the yield strength of the material, compression members can fail through buckling before reaching their yield stress.
+
+I used Euler's buckling equation to evaluate the idealized compression members. Since the joints are assumed to behave as pins, the effective length factor is taken as 1.
+
+$$
+P_{cr}=\frac{\pi^2EI}{(KL)^2}
+$$
+
+For the top chord members, the unsupported length is 2 m.
+
+$$
+\begin{aligned}
+P_{cr,h}
+&=\frac{\pi^2(200000)(208492)}{2000^2}\\
+&=102.89\ \mathrm{kN}\\[8pt]
+FS_{b,h}&=\frac{102.89}{9.00}\\
+&=11.43
+\end{aligned}
+$$
+
+The vertical members are 2.5 m long. Their greater length reduces the critical buckling load.
+
+$$
+\begin{aligned}
+P_{cr,v}
+&=\frac{\pi^2(200000)(208492)}{2500^2}\\
+&=65.85\ \mathrm{kN}\\[8pt]
+FS_{b,v}&=\frac{65.85}{6.25}\\
+&=10.54
+\end{aligned}
+$$
+
+<!-- Insert stress and buckling calculations here. -->
+
+| Member group | Maximum force (kN) | Stress (MPa) | Yield safety factor | Euler buckling safety factor |
+|---|---:|---:|---:|---:|
+| Top chord | 9.000 C | 15.96 | 21.62 | 11.43 |
+| Bottom chord | 8.000 T | 14.18 | 24.32 | N/A |
+| Verticals | 6.250 C | 11.08 | 31.13 | 10.54 |
+| Diagonals | 8.004 T | 14.19 | 24.31 | N/A |
+
+The initial calculations showed that the selected cross section provides a much larger safety factor than required under pedestrian loading. This gives me room to reduce the member dimensions and potentially save a substantial amount of material.
+
+Rather than using the same cross section throughout the bridge, I will investigate whether smaller sections can be used in members that experience lower forces or primarily experience tension.
+
+Before selecting the final dimensions, I still need to evaluate vertical deflection and account for the weight of the structural members.
+
+These calculations use idealized member geometry and Euler buckling for the planar truss model. Actual structural design would also require consideration of local buckling, connections, lateral bracing and applicable structural design standards.
+
+Material property references:
+
+[Steel Tube Institute, ASTM A500 Structural Tubing](https://steeltubeinstitute.org/resources/astm-a500/)
+
+[ASM Material Data Sheet, Aluminum 6061-T6](https://asm.matweb.com/search/SpecificMaterial.asp?bassnum=MA6061T6)
