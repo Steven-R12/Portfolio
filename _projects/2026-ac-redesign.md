@@ -7,11 +7,11 @@ tags: [Thermodynamics, Automotive Engineering]
 image: "/assets/images/ac-redesign/Overview.jpeg"
 ---
 
-For my MAE 2210 thermodynamics project at Cornell University, I investigated what would happen if the refrigerant in an automobile's air conditioning system was changed from R-134a to R-1234yf. The objective was to maintain the original cooling capacity of 6.50 kW and determine whether the existing system could still meet its performance requirements.
+For my MAE 2210 thermo project at Cornell, I looked at what happens if you swap the refrigerant in a car's A/C system from R-134a to R-1234yf. The goal was to keep the original 6.50 kW of cooling and see if the existing system could still meet its performance requirements.
 
-I was particularly interested in how the change in refrigerant would affect the compressor and whether the original components would still be suitable.
+I was mostly curious how the new refrigerant would affect the compressor, and whether the original parts would still work.
 
-The system consists of four main components: a compressor, condenser, expansion valve, and evaporator. Before beginning the calculations, I sketched the refrigeration cycle to establish the four thermodynamic states and their respective operating conditions.
+The system has four main components: a compressor, condenser, expansion valve and evaporator. Before doing any math, I sketched the cycle to lay out the four states and their operating conditions.
 
 <figure>
   <img src="{{ '/assets/images/ac-redesign/Cycle.jpeg' | relative_url }}" alt="Refrigeration cycle sketch" style="width:100%; border-radius:4px;">
@@ -20,7 +20,7 @@ The system consists of four main components: a compressor, condenser, expansion 
 
 ## Operating Conditions
 
-To isolate the effects of changing the refrigerant, the cooling capacity, evaporator temperature, condenser temperature, and compressor efficiency were held constant.
+To isolate the effect of the refrigerant, I held the cooling capacity, evaporator temperature, condenser temperature and compressor efficiency constant.
 
 | Parameter | Specified Value |
 |---|---:|
@@ -31,11 +31,11 @@ To isolate the effects of changing the refrigerant, the cooling capacity, evapor
 | Suction superheat | 0 K |
 | Liquid subcooling | 0 K |
 
-My analysis assumes steady state operation with negligible pressure losses and negligible changes in kinetic and potential energy. The refrigerant enters the compressor as saturated vapor and leaves the condenser as saturated liquid. The expansion valve operates at constant enthalpy.
+I'm assuming steady state operation, negligible pressure losses, and negligible changes in kinetic and potential energy. The refrigerant enters the compressor as saturated vapor and leaves the condenser as saturated liquid, and the expansion valve runs at constant enthalpy.
 
 ## Refrigerant Properties and Cycle Analysis
 
-I started with the supplied R-1234yf property tables. Since both saturation temperatures were given, I was able to determine the operating pressures directly without having to interpolate between temperatures.
+I started with the R-1234yf property tables we were given. Both saturation temperatures were specified, so I could read the pressures straight off the table without interpolating.
 
 $$
 \begin{aligned}
@@ -46,7 +46,7 @@ P_2=P_3&=P_{\mathrm{sat}}(50^\circ C)\\
 \end{aligned}
 $$
 
-Using these absolute pressures, the compressor pressure ratio and its percentage change relative to the original system are
+With those absolute pressures, here's the compressor pressure ratio and how much it changed from the original system.
 
 $$
 \begin{aligned}
@@ -58,14 +58,14 @@ r_p&=\frac{P_2}{P_1}
 \end{aligned}
 $$
 
-Both systems operate at the same temperature, however, their pressures are slightly different. R-1234yf operates at a higher evaporator pressure and a lower condenser pressure, giving it a smaller compression ratio.
+Both systems run at the same temperatures, but the pressures aren't quite the same. R-1234yf has a slightly higher evaporator pressure and a slightly lower condenser pressure, so its compression ratio is smaller.
 
 <figure>
   <img src="{{ '/assets/images/ac-redesign/Operating%20Pressure%20Calculations.jpeg' | relative_url }}" alt="Operating pressure calculations" style="width:100%; border-radius:4px;">
   <figcaption style="text-align:center; font-size:0.85rem; color:#777;">Figure 2. Working through the operating pressures and compressor pressure ratio.</figcaption>
 </figure>
 
-With the pressures established, I moved on to finding the properties at each point in the cycle. The values needed from the saturation temperature table are below.
+Next I needed the properties at each state. These are the values I pulled from the saturation temperature table.
 
 | Property | At 5°C | At 50°C |
 |---|---:|---:|
@@ -74,7 +74,7 @@ With the pressures established, I moved on to finding the properties at each poi
 | Saturated liquid entropy (kJ/kg·K) | 1.0234 | 1.2312 |
 | Saturated vapor entropy (kJ/kg·K) | 1.5987 | 1.6092 |
 
-At state 1, the refrigerant is a saturated vapor entering the compressor. At state 3, it is a saturated liquid leaving the condenser. The enthalpy at state 4 is equal to that at state 3 since no work is produced during the throttling process and heat transfer is neglected.
+State 1 is saturated vapor going into the compressor, and state 3 is saturated liquid coming out of the condenser. State 4 has the same enthalpy as state 3, since throttling does no work and I'm neglecting heat transfer.
 
 $$
 \begin{aligned}
@@ -85,7 +85,7 @@ h_3&=h_4=269.85\ \mathrm{kJ/kg}
 \end{aligned}
 $$
 
-The refrigerant leaving the expansion valve is a mixture of liquid and vapor. I calculated the quality using the saturated properties and the evaporator temperature.
+What comes out of the expansion valve is a liquid-vapor mixture, so I found its quality from the saturated properties at the evaporator temperature.
 
 $$
 \begin{aligned}
@@ -95,17 +95,17 @@ x_4&=\frac{h_4-h_f}{h_g-h_f}\\[6pt]
 \end{aligned}
 $$
 
-This means that approximately 39.6% of the refrigerant mass is vapor when it enters the evaporator.
+So about 39.6% of the refrigerant is vapor when it enters the evaporator.
 
-The compressor outlet was the more interesting part of the analysis. I first considered an ideal isentropic compression process before accounting for the actual compressor efficiency.
+The compressor outlet was the most interesting part. I started with ideal isentropic compression, then adjusted for the real efficiency.
 
 $$
 s_{2s}=s_1=1.5987\ \mathrm{kJ/(kg\cdot K)}
 $$
 
-At the condenser pressure, the saturated liquid entropy is 1.2312 kJ/(kg·K), while the saturated vapor entropy is 1.6092 kJ/(kg·K). Since the isentropic outlet entropy falls between these two values, state 2s lies within the saturation dome.
+At the condenser pressure, the saturated liquid entropy is 1.2312 kJ/(kg·K) and the saturated vapor entropy is 1.6092 kJ/(kg·K). The isentropic outlet entropy sits between those two, so state 2s is inside the saturation dome.
 
-I then used the mixture relations to interpolate between the saturated liquid and vapor properties.
+Since it's a mixture, I used the quality relations to get its enthalpy.
 
 $$
 \begin{aligned}
@@ -118,7 +118,7 @@ h_{2s}&=h_f+x_{2s}(h_g-h_f)\\
 \end{aligned}
 $$
 
-The actual compressor is only 75% efficient, so its discharge enthalpy is higher than the ideal value.
+The real compressor is only 75% efficient, so the actual discharge enthalpy is higher than the ideal one.
 
 $$
 \begin{aligned}
@@ -129,14 +129,14 @@ h_2&=h_1+\frac{h_{2s}-h_1}{\eta_c}\\[6pt]
 \end{aligned}
 $$
 
-Now, unlike the ideal outlet, the actual compressor outlet falls in the superheated vapor region. I included a temperature versus entropy diagram (T-s diagram) in my whiteboard calculations to visualize the difference between the two compression processes.
+Unlike the ideal outlet, the actual outlet ends up in the superheated vapor region. I drew a temperature versus entropy diagram (T-s diagram) on my whiteboard to show the difference between the two compression processes.
 
 <figure>
   <img src="{{ '/assets/images/ac-redesign/State%20Properties.jpeg' | relative_url }}" alt="Thermodynamic state calculations" style="width:100%; border-radius:4px;">
   <figcaption style="text-align:center; font-size:0.85rem; color:#777;">Figure 3. State property calculations and a qualitative temperature versus entropy diagram.</figcaption>
 </figure>
 
-This table summarizes the states used for the remainder of the analysis.
+Here are all the states in one place, since I use them for the rest of the analysis.
 
 | State | Pressure (bar abs.) | Temperature or Phase | Enthalpy (kJ/kg) | Entropy (kJ/kg·K) | Specific Volume (m³/kg) |
 |---|---:|---|---:|---:|---:|
@@ -146,12 +146,11 @@ This table summarizes the states used for the remainder of the analysis.
 | 3 | 13.023 | 50°C, saturated liquid | 269.85 | N/A | N/A |
 | 4 | 3.73075 | 5°C, liquid and vapor mixture | 269.85 | N/A | N/A |
 
-
-The compressor inlet entropy is 1.5987 kJ/(kg·K), and its specific volume is 0.048235 m³/kg. The calculated vapor qualities at states 2s and 4 are 0.97222 and 0.39585, respectively.
+The compressor inlet entropy is 1.5987 kJ/(kg·K) and its specific volume is 0.048235 m³/kg. The vapor qualities at states 2s and 4 come out to 0.97222 and 0.39585.
 
 ## System Performance
 
-Once the state properties were determined, I started calculating the cooling provided by each kilogram of refrigerant and the amount of refrigerant needed to maintain the original cooling capacity. These two quantities are directly related through the evaporator energy balance.
+With the states done, I could find how much cooling each kilogram of refrigerant provides and how much refrigerant I need to keep 6.50 kW. Those two are tied together through the evaporator energy balance.
 
 $$
 \begin{aligned}
@@ -164,7 +163,7 @@ q_e&=h_1-h_4\\
 \end{aligned}
 $$
 
-The compressor power can then be found using the mass flow rate and the change in enhalpy during compression. Together with the specifed cooling capacity, this gives the coefficient of performance of the new system.
+Compressor power comes from the mass flow rate and the enthalpy change across the compressor. Dividing the cooling capacity by that power gives the COP of the new system.
 
 $$
 \begin{aligned}
@@ -177,7 +176,7 @@ COP_R&=\frac{\dot{Q}_e}{\dot{W}_c}\\[6pt]
 \end{aligned}
 $$
 
-For every kilowatt supplied to the compressor, the system provides 3.29 kW of cooling. The condenser must reject both the energy absorbed by the evaporator and the work supplied to the compressor.
+So every kilowatt going into the compressor gives 3.29 kW of cooling. The condenser has to reject both the heat picked up by the evaporator and the work put into the compressor.
 
 $$
 \begin{aligned}
@@ -187,7 +186,7 @@ $$
 \end{aligned}
 $$
 
-Since I also wanted to determine whether the original compressor could handle the replacement refrigerant, I then calculated the volumetric flow rate at its inlet.
+I also wanted to know if the original compressor could handle the new refrigerant, so I found the volumetric flow rate at its inlet.
 
 $$
 \begin{aligned}
@@ -205,13 +204,13 @@ $$
 
 ## Comparing the Two Refrigerants
 
-At this point, I had enough information to compare the redesigned system with the original R-134a system. I calculated the percentage change in each quantity using the original system as the reference.
+Now I could compare against the original R-134a system. Every percent change uses the original system as the reference.
 
 $$
 \%\Delta X=\frac{X_{yf}-X_{134a}}{X_{134a}}\times100
 $$
 
-The largest changes were in the refrigeration effect and the amount of refrigerant that needed to circulate through the system.
+The biggest changes were in the refrigeration effect and the amount of refrigerant that has to circulate.
 
 $$
 \begin{aligned}
@@ -227,15 +226,15 @@ $$
 \end{aligned}
 $$
 
-Although the replacement refrigerant requires approximately 34% more mass flow, the volumetric flow rate only increases by about 15%. That difference comes from the specific volume of the refrigerant at the compressor inlet.
+The new refrigerant needs about 34% more mass flow, but the volumetric flow only goes up about 15%. The gap comes from the specific volume at the compressor inlet.
 
-The volumetric flow rate is related to the compressor displacement through
+Volumetric flow rate relates to compressor displacement like this:
 
 $$
 \dot{V}_1=\eta_v V_d N
 $$
 
-If the rotational speed and volumetric efficiency of the compressor remain the same, the required displacement ratio becomes
+If the compressor speed and volumetric efficiency stay the same, the displacement ratio is just the ratio of the volumetric flows.
 
 $$
 \begin{aligned}
@@ -246,9 +245,9 @@ $$
 \end{aligned}
 $$
 
-This corresponds to a 14.58% increase in compressor displacement.
+So the compressor would need about 14.58% more displacement.
 
-I also compared the power consumption, coefficient of performance, and heat rejected by the condenser to see how the change in refrigerant would affect the overall energy requirements.
+I also compared power, COP and condenser heat rejection to see what the change means for overall energy use.
 
 $$
 \begin{aligned}
@@ -264,7 +263,7 @@ $$
 \end{aligned}
 $$
 
-Finally, I calculated the absolute and percentage changes in the operating pressures.
+Last, the absolute and percent changes in the operating pressures.
 
 $$
 \begin{aligned}
@@ -299,17 +298,16 @@ $$
 | Compressor pressure ratio | 3.64 | 3.491 | −4.10% |
 | Relative compressor displacement | 1.000 | 1.146 | +14.58% |
 
-
 ## Engineering Discussion
 
-What I found most interesting about this project and honestly a little confusing at first was that maintaining the same cooling capacity did not necessarily mean that the system could operate with the same components.
+Honestly, the most interesting part of this project, and a little confusing at first, was that keeping the same cooling capacity doesn't mean the system can keep the same components.
 
-The pressure ratio actually decreased with R-1234yf, but the compressor still required more power. The refrigeration effect was lower, whcich meant that more refrigerant had to circulate to achieve the same amount of cooling.
+The pressure ratio went down with R-1234yf, but the compressor still needs more power. The refrigeration effect is lower, which means more refrigerant has to circulate to get the same amount of cooling.
 
-If I were to implement this conversion in an actual automobile, the compressor would definitely be the first component I would evaluate. Assuming its speed and volumetric efficiency remain constant, it would need about 14.58% more displacement. I would also look at whether the existing expansion valve could accommodate the increased mass flow rate and whether it would need to be adjusted for the different operating pressures.
+If this were a real car, the compressor is the first thing I'd look at. With the same speed and volumetric efficiency, it would need about 14.58% more displacement. I'd also check whether the existing expansion valve can handle the higher mass flow, and whether it would need adjusting for the new operating pressures.
 
-The condenser would need to reject an additional 0.1884 kW of heat. Although this is a relatively small increase compared with the change in compressor requirements, its capacity would still need to be checked.
+The condenser has to reject an extra 0.1884 kW. That's small next to the compressor changes, but its capacity should still get checked.
 
-Overall, the redesigned system provides the required 6.50 kW of cooling, but it does so at the expense of higher compressor power and a lower coefficient of performance.
+Overall, the new system does deliver the required 6.50 kW, but it costs more compressor power and a lower COP.
 
-This analysis was limited to the specified operating conditions. In an actual vehicle, many other factors such as ambient temperature, compressor speed, pressure losses, heat exchanger performance, and refrigerant compatibility would also influence the design. These should be investigated further before selecting replacement components.
+This only covers the specified operating conditions. A real vehicle also has ambient temperature, compressor speed, pressure losses, heat exchanger performance and refrigerant compatibility to deal with, and those would need a closer look before picking replacement parts.
