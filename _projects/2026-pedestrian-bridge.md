@@ -7,6 +7,24 @@ tags: [Statics, Structural Analysis, Mechanical Design]
 image: "/assets/images/pedestrian-bridge/IMG_1225.jpeg"
 ---
 
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&display=swap');
+.bridge { font-family: "Barlow", "Helvetica Neue", Arial, sans-serif; color: #555; }
+.bridge p { text-align: justify; hyphens: auto; line-height: 1.55; }
+.bridge h2 { font-weight: 400; font-size: 1.6rem; color: #555; margin: 3rem 0 1rem; }
+.bridge h2::before { content: "/"; color: #e00000; margin-right: 0.45rem; }
+.bridge table { border-collapse: collapse; width: 100%; font-size: 0.88rem; color: #555; margin: 1.4rem 0 0.3rem; }
+.bridge th { font-weight: 400; color: #888; text-align: left; border-bottom: 1px solid #555; padding: 0.3rem 0.6rem; }
+.bridge td { border-bottom: 1px solid #e2e2e2; padding: 0.3rem 0.6rem; }
+.bridge figcaption { text-align: right !important; font-size: 0.8rem !important; color: #777 !important; }
+.bridge .cap { text-align: right; font-size: 0.8rem; color: #777; margin: 0 0 2rem; }
+.bridge .feat p { text-align: left; margin: 0 0 1.1rem; }
+.bridge .feat .tag { color: #e00000; }
+.bridge .feat .t { color: #444; }
+</style>
+
+<div class="bridge" markdown="1">
+
 ## Executive Summary
 
 For my ENGRD 2020 project at Cornell, I had to design a lightweight pedestrian bridge to cross a narrow gorge in Ithaca. The goal was to use as little material as possible while still carrying a 30 kN pedestrian load.
@@ -24,6 +42,8 @@ I started with a Pratt truss made of the same steel square tube everywhere, then
 | Minimum factor of safety | 2.0 |
 | Maximum vertical deflection | 25 mm |
 | Supports | Pin and roller |
+
+<p class="cap">Table 1. Design requirements from the assignment</p>
 
 Before picking a geometry, I compared three options: Pratt, Howe and Warren. What I cared about most was how the diagonals would behave. They're the longest members in the truss, so I wanted to keep them out of compression if I could.
 
@@ -169,6 +189,8 @@ The truss and the loading are symmetric, so the other half just mirrors these re
 | IC, EM | 4.802 | Tension |
 | JD, DL | 1.601 | Tension |
 
+<p class="cap">Table 2. Member forces under the pedestrian load only</p>
+
 I liked seeing that all six diagonals ended up in tension, since that was the whole reason I picked the Pratt. The biggest compressive force was 9 kN, in the two center top chord members. A few members carry no load at all, but I kept them in to hold the triangulation and leave room for extra loading.
 
 ## Material Selection and Structural Analysis
@@ -180,6 +202,8 @@ I went with ASTM A500 Grade C structural steel to start. Aluminum is lighter, bu
 | Elastic modulus | 200 GPa |
 | Yield strength | 345 MPa |
 | Density | 7850 kg/m³ |
+
+<p class="cap">Table 3. Steel properties used in the analysis</p>
 
 For the first iteration, every member was a 50 mm by 50 mm tube with a 3 mm wall. Treating the corners as sharp, the section properties are
 
@@ -264,6 +288,8 @@ $$
 | JD, DL | 1.601 | 0.6403 | 3.2016 | 6.563 |
 | Total | | | | 197.594 |
 
+<p class="cap">Table 4. Unit-load sums for the first design</p>
+
 As an example, the two center top chord members together contribute
 
 $$
@@ -344,12 +370,16 @@ I repeated the same steps for 35 × 35 × 2 and then 30 × 30 × 2, adding the m
 | 3 | 35 × 35 × 2 | 264 | 48092 | 8.1171 | -6.821 | 15.189 | 2.227 |
 | 4 | 30 × 30 × 2 | 224 | 29418.67 | 8.0236 | -6.735 | 9.291 | 1.380 |
 
+<p class="cap">Table 5. Buckling check on member AH, iterations 2 to 4</p>
+
 | Iteration | Square tube dimensions (mm) | Mass (kg) | Minimum FS | Maximum deflection (mm) |
 |---|---|---:|---:|---:|
 | 1 | 50 × 50 × 3 | 537.57 | 8.814 | 2.063 |
 | 2 | 40 × 40 × 2 | 289.75 | 3.354 | 3.561 |
 | 3 | 35 × 35 × 2 | 251.63 | 2.227 | 4.054 |
 | 4 | 30 × 30 × 2 | 213.50 | 1.380 | 4.722 |
+
+<p class="cap">Table 6. Mass, safety factor and deflection for each iteration</p>
 
 All four include the self weight of the longitudinal trusses. Iteration 4 is the one that taught me the most. Its deflection is still well under the limit at 4.722 mm, but the buckling safety factor falls to 1.380, which is below the required 2. That means 30 × 30 × 2 is too small for the compression members. Iteration 3 is the smallest of the uniform sections I tried that still clears the limit, so that's the one I went with.
 
@@ -399,6 +429,8 @@ Every member is the same size, so the compression members with the biggest force
 | HI, MN | 2 | -5.00 | 23.73 | 4.75 |
 | IJ, LM | 2 | -8.00 | 23.73 | 2.97 |
 | JK, KL | 2 | -9.00 | 23.73 | 2.64 |
+
+<p class="cap">Table 7. Buckling check on each compression member, pedestrian load only</p>
 
 AH and GN have the lowest safety factor. The center top chord members (JK and KL) carry the biggest force, but they're shorter, so they come in second. Self weight adds roughly 8% to the chord forces and 9% to AH, with a larger percentage increase in the lightly loaded verticals, so the safety factors of the heavily loaded members drop by a similar amount. That's why AH ends up at 2.227 below. Yielding is never close. Even the 9 kN in JK is only about 34 MPa on a 264 mm² section, compared to the 345 MPa yield strength.
 
@@ -454,6 +486,8 @@ Adding these self-weight forces to the pedestrian forces gives the final compres
 | IJ, LM | 2 | -8.000 | -0.631 | -8.631 | 23.732 | 2.750 |
 | JK, KL | 2 | -9.000 | -0.710 | -9.710 | 23.732 | 2.444 |
 
+<p class="cap">Table 8. Compression forces and buckling factors of safety with self weight</p>
+
 With self weight included, AH and GN still govern at 2.227, and every other compression member clears 2.0. Yielding is nowhere near governing: the largest compression is 9.710 kN in JK, which is 36.8 MPa, so the yield factor of safety is 345/36.8 = 9.38.
 
 | Parameter | Initial design | Final design |
@@ -467,14 +501,18 @@ With self weight included, AH and GN still govern at 2.227, and every other comp
 | Maximum vertical deflection (mm) | 2.063 | 4.054 |
 | Mass reduction | 0% | 53.19% |
 
+<p class="cap">Table 9. Initial and final design compared</p>
+
 Both designs include the self weight of the longitudinal trusses. The final design meets the minimum safety factor of 2 and stays well under the 25 mm displacement limit.
 
 ## Engineering Recommendations
 
-- **Use 35 × 35 × 2 mm square tube throughout as the baseline.** It's the lightest uniform section I tried that meets the factor of safety and deflection requirements.
-- **Try different sections for different members.** The tension members don't have a buckling problem, so they could probably be smaller, while the compression members like AH and GN could stay at 35 × 35 × 2. That would likely save more weight.
-- **Design the joints, deck and bracing.** This analysis treats the joints as ideal pins and leaves out the deck, connections and transverse bracing, so their mass and strength would need to be added.
-- **Build a 3D model.** It would show how the two trusses work together through the deck and bracing, and it would let me check out-of-plane stability.
+<div class="feat">
+<p><span class="tag">/a</span> <span class="t">Baseline section</span><br>[ 35 × 35 × 2 mm square tube throughout. It's the lightest uniform section I tried that meets the factor of safety and deflection requirements. ]</p>
+<p><span class="tag">/b</span> <span class="t">Different sections for different members</span><br>[ The tension members don't have a buckling problem, so they could probably be smaller, while the compression members like AH and GN could stay at 35 × 35 × 2. That would likely save more weight. ]</p>
+<p><span class="tag">/c</span> <span class="t">Joints, deck and bracing</span><br>[ This analysis treats the joints as ideal pins and leaves out the deck, connections and transverse bracing, so their mass and strength would need to be added. ]</p>
+<p><span class="tag">/d</span> <span class="t">3D model</span><br>[ It would show how the two trusses work together through the deck and bracing, and it would let me check out-of-plane stability. ]</p>
+</div>
 
 ## Reflection
 
@@ -485,3 +523,5 @@ Dropping from 50 × 50 × 3 to 35 × 35 × 2 took about 286 kg off the combined 
 This analysis assumes ideal pin joints, sharp-cornered tubes and sideways restraint at every panel joint. It also leaves out the mass of the deck, connections and transverse bracing. Local buckling, bending in the members, vibration and out-of-plane stability would all need a closer look before anyone built this.
 
 Material reference: [Steel Tube Institute — ASTM A500 structural tubing](https://steeltubeinstitute.org/resources/astm-a500/).
+
+</div>
