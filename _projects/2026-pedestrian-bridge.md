@@ -1,510 +1,479 @@
 ---
 layout: project
 title: "Lightweight Pedestrian Bridge Design"
-description: "Design, structural analysis and weight optimization of a pedestrian truss bridge."
+description: "Structural analysis and mass optimization of a 12 m pedestrian truss bridge."
 year: 2026
 tags: [Statics, Structural Analysis, Mechanical Design]
+image: "/assets/images/pedestrian-bridge/IMG_1233.jpeg"
 ---
 
-For my ENGRD 2020 project at Cornell University, I was tasked with designing a pedestrian bridge capable of spanning a narrow gorge in Ithaca. The main objective was to minimize the weight of the structure while ensuring that it could safely support the required pedestrian load.
+## Executive Summary
 
-Unlike a problem where the geometry and material are already given, this project allowed me to make my own design decisions regarding the truss configuration, dimensions, material and member cross sections.
+For my ENGRD 2020 project at Cornell, I had to design a lightweight pedestrian bridge to cross a narrow gorge in Ithaca. The goal was to use as little material as possible while still carrying a 30 kN pedestrian load.
 
-## Design Requirements
+I started with a Pratt truss made of the same steel square tube everywhere, then kept shrinking the cross sections to see what it did to strength, stiffness and mass. After five iterations, the mass of the two longitudinal trusses dropped from 537.57 kg to 176.19 kg, which is a 67.23% reduction. The final planar model has a minimum factor of safety of 2.286 and a max vertical displacement of 5.587 mm, and that includes the weight of the members themselves.
+
+## Design Objectives and Initial Concepts
 
 | Parameter | Requirement |
 |---|---:|
 | Bridge span | 12 m |
 | Truss height | 2 to 3 m |
 | Bridge width | 2 m |
-| Maximum pedestrian load | 30 kN |
+| Total pedestrian load | 30 kN |
 | Minimum factor of safety | 2.0 |
 | Maximum vertical deflection | 25 mm |
-| Support conditions | Pin and roller |
-| Structural configuration | Planar truss with pin joints |
+| Supports | Pin and roller |
 
-The pedestrian load is distributed equally between two identical longitudinal trusses. The weight of the structural members must also be included when evaluating the final design.
-
-## Selecting a Truss Configuration
-
-Before deciding on the geometry of the bridge, I considered three different configurations: the Pratt, Howe and Warren trusses.
-
-One of my main considerations was how the members would behave under tension and compression. While a tension member primarily needs sufficient cross sectional area to resist yielding, a slender compression member may also experience buckling.
-
-The critical buckling load of an ideal compression member is given by Euler's equation.
+Before picking a geometry, I compared three options: Pratt, Howe and Warren. What I cared about most was how the diagonals would behave. They're the longest members in the truss, so I wanted to keep them out of compression if I could.
 
 $$
-P_{cr}=\frac{\pi^2EI}{(KL)^2}
+P_{cr}=\frac{\pi^2 EI}{(KL)^2}
 $$
 
-Since the critical load decreases with the square of the member length, longer compression members can require larger cross sections.
+Euler's buckling equation shows why. The critical load drops with the square of the unsupported length, so long members in compression are the first to go. In a Pratt truss the diagonals mostly see tension under gravity loading. A Howe truss flips that and puts them in compression, and a Warren truss uses fewer members but has a mix of tension and compression diagonals. I went with the Pratt as a starting point, and I'm not claiming it's the lightest possible layout.
 
-I chose the Pratt truss as my initial design because its diagonal members primarily experience tension under typical vertical loading. Since the diagonals are the longest members in my proposed geometry, this configuration offers a potential advantage when trying to minimize the weight of the bridge.
+<figure><img src="{{ '/assets/images/pedestrian-bridge/IMG_1213.jpeg' | relative_url }}" alt="Initial Pratt, Howe and Warren truss sketches" style="width:100%; border-radius:4px;"><figcaption style="text-align:center; font-size:0.85rem; color:#777;">Figure 1. Initial truss concepts and reasoning behind selecting the Pratt configuration.</figcaption></figure>
 
-The Howe truss generally places its diagonals in compression, while the Warren truss offers a simpler triangular arrangement with potentially fewer members. Although both are viable configurations, I decided to begin my analysis with the Pratt truss.
+I split the bridge into six equal panels and set the height at 2.5 m, right in the middle of the allowed range. There are two identical longitudinal trusses spaced 2 m apart, and I assumed the deck passes the pedestrian load down to the bottom chord joints.
 
-<!-- Insert preliminary truss configuration sketches here. -->
+<figure><img src="{{ '/assets/images/pedestrian-bridge/IMG_1214.jpeg' | relative_url }}" alt="Dimensioned initial bridge side and top views" style="width:100%; border-radius:4px;"><figcaption style="text-align:center; font-size:0.85rem; color:#777;">Figure 2. Initial side and top views showing the overall dimensions and support conditions.</figcaption></figure>
 
-## Initial Bridge Geometry
-
-I divided the 12 m span into six equally sized panels and selected an initial truss height of 2.5 m. I chose this height because it falls in the middle of the allowable range and provides a reasonable starting point for further optimization.
-
-| Geometric parameter | Initial design |
-|---|---:|
-| Overall span | 12 m |
-| Bridge width | 2 m |
-| Truss height | 2.5 m |
-| Number of panels | 6 |
-| Panel length | 2 m |
-| Number of longitudinal trusses | 2 |
-
-<!-- Insert dimensioned bridge drawing here. -->
-
-Using the selected geometry, I calculated the lengths of the horizontal, vertical and diagonal members.
+From that geometry I worked out the member lengths and the diagonal angle.
 
 $$
 \begin{aligned}
-L_h&=\frac{12}{6}=2.0\ \mathrm{m}\\[8pt]
-L_v&=2.5\ \mathrm{m}\\[8pt]
-L_d&=\sqrt{L_h^2+L_v^2}\\
-&=\sqrt{2^2+2.5^2}\\
-&=3.2016\ \mathrm{m}
+L_h&=\frac{12}{6}=2\ \mathrm{m}\\
+L_v&=2.5\ \mathrm{m}\\
+L_d&=\sqrt{2^2+2.5^2}=3.2016\ \mathrm{m}\\
+\theta&=\tan^{-1}\left(\frac{2.5}{2}\right)=51.34^\circ
 \end{aligned}
 $$
 
-The angle between each diagonal member and the horizontal chord is
+Each truss has 6 top chord members, 6 bottom chord members, 7 verticals and 6 diagonals. Before getting into forces, I made sure the truss was statically determinate by comparing members, joints and reactions.
 
 $$
-\theta=\tan^{-1}\left(\frac{2.5}{2}\right)
-=51.34^\circ
+\begin{aligned}
+m&=25,\quad j=14,\quad r=3\\
+m+r&=2j\\
+25+3&=2(14)
+\end{aligned}
 $$
 
-Each longitudinal truss consists of 14 joints and 25 members.
-
-| Member type | Quantity per truss |
-|---|---:|
-| Top chord | 6 |
-| Bottom chord | 6 |
-| Vertical members | 7 |
-| Diagonal members | 6 |
-| Total | 25 |
-
-Before beginning the force analysis, I checked whether the structure was statically determinate. For a planar truss, the relationship between the number of members, support reactions and joints is
-
-$$
-m+r=2j
-$$
-
-Substituting the values from my initial design,
-
-$$
-25+3=2(14)
-$$
-
-$$
-28=28
-$$
-
-Together with the triangulated geometry and the pin and roller supports, this confirms that the proposed truss is stable in its plane and statically determinate. The member forces can therefore be calculated using the equations of static equilibrium.
-
-This geometry serves as the baseline for my structural analysis. The final member dimensions and truss height will depend on the strength, buckling, deflection and weight calculations.
+It checks out. The triangulated layout with a pin and a roller makes the truss stable in its plane and statically determinate.
 
 ## Loading and Support Reactions
 
-Before calculating the internal forces in each member, I needed to determine how the pedestrian load would be distributed throughout the bridge.
-
-Since the bridge consists of two identical longitudinal trusses, I assumed that each truss carries half of the total pedestrian load.
-
-$$
-W_{\mathrm{truss}}=\frac{30}{2}=15\ \mathrm{kN}
-$$
-
-This gives a uniformly distributed load of
-
-$$
-w=\frac{15}{12}=1.25\ \mathrm{kN/m}
-$$
-
-For the structural analysis, I assumed that the pedestrian deck transfers its load directly to the bottom chord joints. Each interior joint carries the load from a 2 m section of the deck, while the end joints each carry the load from a 1 m section.
+The load is spread evenly across the bridge, so each longitudinal truss takes half of it. I did the pedestrian load first and added self weight later, once I'd picked member sizes.
 
 $$
 \begin{aligned}
-F_{\mathrm{interior}}&=1.25(2)=2.50\ \mathrm{kN}\\[8pt]
-F_{\mathrm{end}}&=1.25(1)=1.25\ \mathrm{kN}
+W_{\mathrm{truss}}&=\frac{30}{2}=15\ \mathrm{kN}\\
+w&=\frac{15}{12}=1.25\ \mathrm{kN/m}\\
+F_{\mathrm{end}}&=w\frac{L_{\mathrm{panel}}}{2}=1.25\ \mathrm{kN}\\
+F_{\mathrm{interior}}&=wL_{\mathrm{panel}}=2.50\ \mathrm{kN}
 \end{aligned}
 $$
 
-| Joint | Position (m) | Applied vertical load (kN) |
-|---|---:|---:|
-| A | 0 | 1.25 |
-| B | 2 | 2.50 |
-| C | 4 | 2.50 |
-| D | 6 | 2.50 |
-| E | 8 | 2.50 |
-| F | 10 | 2.50 |
-| G | 12 | 1.25 |
-| Total | | 15.00 |
+The end joints only pick up half a panel of load. Each interior joint gets half from the panel on either side, so it carries a full panel's worth. Everything adds back up to 15 kN per truss.
 
-<!-- Insert free body diagram photograph here. -->
+<figure><img src="{{ '/assets/images/pedestrian-bridge/IMG_1219.jpeg' | relative_url }}" alt="Pedestrian load distribution calculations" style="width:100%; border-radius:4px;"><figcaption style="text-align:center; font-size:0.85rem; color:#777;">Figure 3. Distribution of the pedestrian load between the two longitudinal trusses and their joints.</figcaption></figure>
 
-With the external loads established, I applied the equations of static equilibrium to determine the support reactions.
+<figure><img src="{{ '/assets/images/pedestrian-bridge/IMG_1220.jpeg' | relative_url }}" alt="Truss free body diagram" style="width:100%; border-radius:4px;"><figcaption style="text-align:center; font-size:0.85rem; color:#777;">Figure 4. Free body diagram with equivalent joint loads and support reactions.</figcaption></figure>
 
-Since there are no external horizontal forces,
-
-$$
-\sum F_x=0
-\qquad
-A_x=0
-$$
-
-Taking moments about the pin support at A,
+Then I used equilibrium to get the support reactions.
 
 $$
 \begin{aligned}
-\sum M_A={}&12G_y-2.5(2)-2.5(4)\\
-&-2.5(6)-2.5(8)-2.5(10)\\
-&-1.25(12)=0\\[8pt]
+\sum F_x&=0 \quad\Rightarrow\quad A_x=0\\
+\sum M_A&=12G_y-2.5(2)-2.5(4)-2.5(6)\\
+&\quad-2.5(8)-2.5(10)-1.25(12)=0\\
 12G_y&=90\\
-G_y&=7.50\ \mathrm{kN}
-\end{aligned}
-$$
-
-Using vertical equilibrium,
-
-$$
-\begin{aligned}
-\sum F_y&=0\\
-A_y+G_y-15&=0\\
+G_y&=7.50\ \mathrm{kN}\\
+\sum F_y&=A_y+G_y-15=0\\
 A_y&=7.50\ \mathrm{kN}
 \end{aligned}
 $$
 
-Both supports carry equal vertical reactions due to the symmetry of the bridge geometry and pedestrian loading.
-
-At this stage, I have not included the weight of the structural members. Once the material and member dimensions are selected, their weight will be incorporated into the joint loads and the structural analysis will be repeated.
+<figure><img src="{{ '/assets/images/pedestrian-bridge/IMG_1223.jpeg' | relative_url }}" alt="Handwritten equilibrium equations" style="width:100%; border-radius:4px;"><figcaption style="text-align:center; font-size:0.85rem; color:#777;">Figure 5. Support reaction calculations for pedestrian loading alone.</figcaption></figure>
 
 ## Internal Member Forces
 
-After determining the support reactions, I used the method of joints to calculate the axial forces throughout the truss. I initially assumed that each unknown member was in tension, with positive results indicating tension and negative results indicating compression.
+With the reactions done, I used the method of joints to get the axial force in every member. I assumed every unknown member was in tension, so a negative answer means compression.
 
-From the geometry of the diagonal members,
+$$
+\cos\theta=0.6247,\qquad \sin\theta=0.7809
+$$
+
+I started at joint A since it only has two unknowns, then worked my way toward the middle of the truss.
 
 $$
 \begin{aligned}
-\cos\theta&=\frac{2}{3.2016}=0.6247\\
-\sin\theta&=\frac{2.5}{3.2016}=0.7809
-\end{aligned}
-$$
-
-I started at joint A since it only had two unknown member forces. Applying horizontal and vertical equilibrium gives
-
-$$
-\begin{aligned}
-\sum F_x&=F_{AB}=0\\
-\sum F_y&=7.50-1.25+F_{AH}=0\\
-F_{AH}&=-6.25\ \mathrm{kN}
-\end{aligned}
-$$
-
-Using the known force in member AH, I moved to joint H and determined the forces in the first diagonal and top chord member.
-
-$$
-\begin{aligned}
-\sum F_y&=6.25-F_{HB}\sin\theta=0\\
-F_{HB}&=\frac{6.25}{0.7809}\\
-&=8.004\ \mathrm{kN}\\[8pt]
-\sum F_x&=F_{HI}+F_{HB}\cos\theta=0\\
+\text{Joint A:}\qquad F_{AB}&=0\\
+7.5-1.25+F_{AH}&=0\\
+F_{AH}&=-6.25\ \mathrm{kN}\\[6pt]
+\text{Joint H:}\qquad 6.25-F_{HB}\sin\theta&=0\\
+F_{HB}&=8.004\ \mathrm{kN}\\
+F_{HI}+F_{HB}\cos\theta&=0\\
 F_{HI}&=-5.00\ \mathrm{kN}
 \end{aligned}
 $$
 
-At joint B,
-
 $$
 \begin{aligned}
-\sum F_x&=F_{BC}-F_{HB}\cos\theta=0\\
-F_{BC}&=5.00\ \mathrm{kN}\\[8pt]
-\sum F_y&=F_{BI}+6.25-2.50=0\\
-F_{BI}&=-3.75\ \mathrm{kN}
-\end{aligned}
-$$
-
-Continuing to joint I,
-
-$$
-\begin{aligned}
-\sum F_y&=3.75-F_{IC}\sin\theta=0\\
-F_{IC}&=4.802\ \mathrm{kN}\\[8pt]
-\sum F_x&=5+F_{IJ}+F_{IC}\cos\theta=0\\
+\text{Joint B:}\qquad F_{BC}-F_{HB}\cos\theta&=0\\
+F_{BC}&=5.00\ \mathrm{kN}\\
+F_{BI}+6.25-2.50&=0\\
+F_{BI}&=-3.75\ \mathrm{kN}\\[6pt]
+\text{Joint I:}\qquad 3.75-F_{IC}\sin\theta&=0\\
+F_{IC}&=4.802\ \mathrm{kN}\\
+5+F_{IJ}+F_{IC}\cos\theta&=0\\
 F_{IJ}&=-8.00\ \mathrm{kN}
 \end{aligned}
 $$
 
-At joint C,
-
 $$
 \begin{aligned}
-\sum F_x&=-5+F_{CD}-F_{IC}\cos\theta=0\\
-F_{CD}&=8.00\ \mathrm{kN}\\[8pt]
-\sum F_y&=F_{CJ}+3.75-2.50=0\\
-F_{CJ}&=-1.25\ \mathrm{kN}
-\end{aligned}
-$$
-
-At joint J,
-
-$$
-\begin{aligned}
-\sum F_y&=1.25-F_{JD}\sin\theta=0\\
-F_{JD}&=1.601\ \mathrm{kN}\\[8pt]
-\sum F_x&=8+F_{JK}+F_{JD}\cos\theta=0\\
-F_{JK}&=-9.00\ \mathrm{kN}
-\end{aligned}
-$$
-
-Finally, at joint D, the vertical components of the two diagonal forces balance the applied pedestrian load.
-
-$$
-\begin{aligned}
-\sum F_y&=F_{DK}+2(1.25)-2.50=0\\
+\text{Joint C:}\qquad -5+F_{CD}-F_{IC}\cos\theta&=0\\
+F_{CD}&=8.00\ \mathrm{kN}\\
+F_{CJ}+3.75-2.50&=0\\
+F_{CJ}&=-1.25\ \mathrm{kN}\\[6pt]
+\text{Joint J:}\qquad 1.25-F_{JD}\sin\theta&=0\\
+F_{JD}&=1.601\ \mathrm{kN}\\
+8+F_{JK}+F_{JD}\cos\theta&=0\\
+F_{JK}&=-9.00\ \mathrm{kN}\\[6pt]
+\text{Joint D:}\qquad F_{DK}+2(1.25)-2.50&=0\\
 F_{DK}&=0
 \end{aligned}
 $$
 
-Since the geometry and pedestrian loading are symmetrical, I used the corresponding member forces from the left half of the truss to determine those on the right half.
+<figure><img src="{{ '/assets/images/pedestrian-bridge/IMG_1224.jpeg' | relative_url }}" alt="Method of joints handwritten calculations" style="width:100%; border-radius:4px;"><figcaption style="text-align:center; font-size:0.85rem; color:#777;">Figure 6. Method of joints calculations from the left support toward the center.</figcaption></figure>
 
-<!-- Insert whiteboard member force calculations here. -->
+The truss and the loading are symmetric, so the other half just mirrors these results.
+
+<figure><img src="{{ '/assets/images/pedestrian-bridge/IMG_1225.jpeg' | relative_url }}" alt="Complete axial member force diagram" style="width:100%; border-radius:4px;"><figcaption style="text-align:center; font-size:0.85rem; color:#777;">Figure 7. Complete preliminary member force diagram. Red indicates tension, purple indicates compression and dashed members have zero axial force.</figcaption></figure>
 
 | Members | Axial force (kN) | Behavior |
 |---|---:|---|
 | AB, FG | 0 | Zero force |
 | BC, EF | 5.000 | Tension |
 | CD, DE | 8.000 | Tension |
-| HI, MN | −5.000 | Compression |
-| IJ, LM | −8.000 | Compression |
-| JK, KL | −9.000 | Compression |
-| AH, GN | −6.250 | Compression |
-| BI, FM | −3.750 | Compression |
-| CJ, EL | −1.250 | Compression |
+| HI, MN | -5.000 | Compression |
+| IJ, LM | -8.000 | Compression |
+| JK, KL | -9.000 | Compression |
+| AH, GN | -6.250 | Compression |
+| BI, FM | -3.750 | Compression |
+| CJ, EL | -1.250 | Compression |
 | DK | 0 | Zero force |
-| HB, NF | 8.004 | Tension |
-| IC, ME | 4.802 | Tension |
-| JD, LD | 1.601 | Tension |
+| HB, FN | 8.004 | Tension |
+| IC, EM | 4.802 | Tension |
+| JD, DL | 1.601 | Tension |
 
-<!-- Insert complete member force diagram here. -->
+I liked seeing that all six diagonals ended up in tension, since that was the whole reason I picked the Pratt. The biggest compressive force was 9 kN, in the two center top chord members. A few members carry no load at all, but I kept them in to hold the triangulation and leave room for extra loading.
 
-The force distribution was consistent with my reasoning for selecting the Pratt truss. All of the diagonal members experience tension, while the top chord and most vertical members experience compression.
+## Material Selection and Structural Analysis
 
-The largest compressive force occurs in the two central top chord members at 9 kN. These members will require particular consideration during the buckling analysis. The largest tensile force occurs in the outer diagonal members at approximately 8.004 kN.
+I went with ASTM A500 Grade C structural steel to start. Aluminum is lighter, but steel is a lot stiffer, which helps with both buckling and deflection. I used square hollow tubes instead of solid bars because the material sits farther from the center of the cross section. That gives a much better second moment of area for the same amount of material.
 
-Three members experience zero axial force under the specified pedestrian loading. However, I retained these members to preserve the geometry and stability of the truss and to account for the additional forces that may arise when structural self weight is included.
+| Steel property | Value used |
+|---|---:|
+| Elastic modulus | 200 GPa |
+| Yield strength | 345 MPa |
+| Density | 7850 kg/m³ |
 
-These results represent the initial analysis without the weight of the structural members.
-
-
-## Material and Cross Section Selection
-
-When selecting a material for the bridge, I considered both structural steel and aluminum. Although aluminum has a significantly lower density, steel has a higher elastic modulus, which is beneficial when trying to limit deflection and prevent compression members from buckling.
-
-| Material property | ASTM A500 Grade C steel | 6061-T6 aluminum |
-|---|---:|---:|
-| Elastic modulus (GPa) | 200 | 69 |
-| Yield strength (MPa) | 345 | 276 (typical) |
-| Density (kg/m³) | 7850 | 2700 |
-
-I selected structural steel for my initial design. Instead of using solid bars, I decided to use square hollow sections because they distribute material away from the central axis of the member, providing greater resistance to buckling for a given amount of material.
-
-For my first design iteration, I used the same cross section for every member. The outer dimensions are 50 mm by 50 mm with a wall thickness of 3 mm.
-
-<!-- Insert cross section drawing here. -->
-
-Using an idealized square tube with sharp corners, the cross sectional area and second moment of area are
+For the first iteration, every member was a 50 mm by 50 mm tube with a 3 mm wall. Treating the corners as sharp, the section properties are
 
 $$
 \begin{aligned}
 A&=b^2-(b-2t)^2\\
-&=50^2-44^2\\
-&=564\ \mathrm{mm^2}\\[12pt]
+&=50^2-44^2=564\ \mathrm{mm^2}\\[6pt]
 I&=\frac{b^4-(b-2t)^4}{12}\\
-&=\frac{50^4-44^4}{12}\\
-&=208492\ \mathrm{mm^4}
+&=\frac{50^4-44^4}{12}=208492\ \mathrm{mm^4}
 \end{aligned}
 $$
 
-## Stress and Buckling Analysis
-
-From the member force analysis, the largest axial force occurs in the central top chord members JK and KL. Both members experience a compressive force of 9 kN.
-
-I used this force to determine the maximum normal stress in the initial design.
+Using the largest axial force from the member analysis, I got the max normal stress and the factor of safety against yielding.
 
 $$
 \begin{aligned}
-|\sigma_{\max}|&=\frac{|F_{\max}|}{A}\\
-&=\frac{9000}{564}\\
-&=15.96\ \mathrm{MPa}
+|\sigma_{\max}|&=\frac{9000}{564}=15.96\ \mathrm{MPa}\\
+FS_y&=\frac{345}{15.96}=21.62
 \end{aligned}
 $$
 
-Comparing this stress with the yield strength of the selected material gives
+<figure><img src="{{ '/assets/images/pedestrian-bridge/IMG_1226.jpeg' | relative_url }}" alt="Material properties and stress calculations" style="width:100%; border-radius:4px;"><figcaption style="text-align:center; font-size:0.85rem; color:#777;">Figure 8. Initial square hollow section, material properties and normal stress calculations.</figcaption></figure>
 
-$$
-FS_y=\frac{\sigma_y}{|\sigma_{\max}|}
-=\frac{345}{15.96}
-=21.62
-$$
-
-Although the stress is considerably below the yield strength of the material, compression members can fail through buckling before reaching their yield stress.
-
-I used Euler's buckling equation to evaluate the idealized compression members. Since the joints are assumed to behave as pins, the effective length factor is taken as 1.
-
-$$
-P_{cr}=\frac{\pi^2EI}{(KL)^2}
-$$
-
-For the top chord members, the unsupported length is 2 m.
+Yielding isn't the only way a member can fail, though. The top chord and most of the verticals are in compression, so I also checked Euler buckling. I used an effective length factor of 1 and assumed each joint keeps the member from moving sideways.
 
 $$
 \begin{aligned}
-P_{cr,h}
-&=\frac{\pi^2(200000)(208492)}{2000^2}\\
-&=102.89\ \mathrm{kN}\\[8pt]
-FS_{b,h}&=\frac{102.89}{9.00}\\
-&=11.43
+P_{cr,h}&=\frac{\pi^2(200000)(208492)}{2000^2}=102.89\ \mathrm{kN}\\
+FS_{b,h}&=\frac{102.89}{9}=11.43\\[6pt]
+P_{cr,v}&=\frac{\pi^2(200000)(208492)}{2500^2}=65.85\ \mathrm{kN}\\
+FS_{b,v}&=\frac{65.85}{6.25}=10.54
 \end{aligned}
 $$
 
-The vertical members are 2.5 m long. Their greater length reduces the critical buckling load.
+<figure><img src="{{ '/assets/images/pedestrian-bridge/IMG_1227.jpeg' | relative_url }}" alt="Euler buckling calculations" style="width:100%; border-radius:4px;"><figcaption style="text-align:center; font-size:0.85rem; color:#777;">Figure 9. Buckling checks for the horizontal and vertical compression members.</figcaption></figure>
 
-$$
-\begin{aligned}
-P_{cr,v}
-&=\frac{\pi^2(200000)(208492)}{2500^2}\\
-&=65.85\ \mathrm{kN}\\[8pt]
-FS_{b,v}&=\frac{65.85}{6.25}\\
-&=10.54
-\end{aligned}
-$$
-
-<!-- Insert stress and buckling calculations here. -->
-
-| Member group | Maximum force (kN) | Stress (MPa) | Yield safety factor | Euler buckling safety factor |
-|---|---:|---:|---:|---:|
-| Top chord | 9.000 C | 15.96 | 21.62 | 11.43 |
-| Bottom chord | 8.000 T | 14.18 | 24.32 | N/A |
-| Verticals | 6.250 C | 11.08 | 31.13 | 10.54 |
-| Diagonals | 8.004 T | 14.19 | 24.31 | N/A |
-
-The initial calculations showed that the selected cross section provides a much larger safety factor than required under pedestrian loading. This gives me room to reduce the member dimensions and potentially save a substantial amount of material.
-
-Rather than using the same cross section throughout the bridge, I will investigate whether smaller sections can be used in members that experience lower forces or primarily experience tension.
-
-Before selecting the final dimensions, I still need to evaluate vertical deflection and account for the weight of the structural members.
-
-These calculations use idealized member geometry and Euler buckling for the planar truss model. Actual structural design would also require consideration of local buckling, connections, lateral bracing and applicable structural design standards.
-
-Material property references:
-
-[Steel Tube Institute, ASTM A500 Structural Tubing](https://steeltubeinstitute.org/resources/astm-a500/)
-
-[ASM Material Data Sheet, Aluminum 6061-T6](https://asm.matweb.com/search/SpecificMaterial.asp?bassnum=MA6061T6)
+The top chord has the highest compressive force, but the verticals actually set the lowest safety factor because they're longer. Either way, it was pretty obvious the starting sections were way bigger than this load needed.
 
 ## Vertical Deflection
 
-Apart from ensuring that the members do not yield or buckle, I also needed to determine whether the bridge would deflect excessively under the applied load. The maximum allowable vertical deflection for this project is 25 mm.
-
-I used the unit load method to calculate the vertical displacement at the center of the bridge. This involves removing the actual loads and applying a virtual unit load in the direction of the displacement being investigated.
-
-I applied a downward virtual load of 1 kN at joint D. Since this joint is located at the center of the span, the virtual support reactions are equal.
+To find the deflection at the center of the bridge, I used the unit load method. I took off the real loads and put a 1 kN virtual load pointing down at joint D. By symmetry, each support picks up 0.5 kN.
 
 $$
 \begin{aligned}
-\sum M_A&=12G_y'-1(6)=0\\
+12G_y'-1(6)&=0\\
 G_y'&=0.5\ \mathrm{kN}\\
+A_y'+G_y'-1&=0\\
 A_y'&=0.5\ \mathrm{kN}
 \end{aligned}
 $$
 
-I repeated the method of joints using these virtual reactions. For example, at joint A,
+Then I ran the method of joints again with the virtual load. Dividing each virtual member force by the 1 kN load gives the dimensionless coefficients for the virtual work sum.
 
 $$
 \begin{aligned}
-n_{AB}&=0\\
-0.5+n_{AH}&=0\\
-n_{AH}&=-0.5
+n_{AB}&=0,\qquad n_{AH}=-0.5\\
+n_{HB}&=\frac{0.5}{\sin\theta}=0.6403\\
+n_{HI}&=-n_{HB}\cos\theta=-0.4
 \end{aligned}
 $$
 
-Moving to joint H,
-
 $$
-\begin{aligned}
-0.5-n_{HB}\sin\theta&=0\\
-n_{HB}&=\frac{0.5}{0.7809}=0.6403\\
-n_{HI}&=-0.6403(0.6247)=-0.4
-\end{aligned}
+\delta_D=\sum_{i=1}^{25}\frac{N_i n_i L_i}{E_i A_i}
 $$
 
-The virtual member forces are normalized by the applied unit load. I then used the actual and normalized virtual member forces to calculate the displacement.
+<figure><img src="{{ '/assets/images/pedestrian-bridge/IMG_1228.jpeg' | relative_url }}" alt="Virtual load and deflection analysis" style="width:100%; border-radius:4px;"><figcaption style="text-align:center; font-size:0.85rem; color:#777;">Figure 10. Virtual member forces and midspan deflection calculations.</figcaption></figure>
 
-$$
-\delta_D=\sum_{i=1}^{25}
-\frac{N_i n_i L_i}{E_i A_i}
-$$
-
-Here, N represents the actual axial member force, n represents the normalized virtual member force, L is the member length, E is the elastic modulus and A is the cross sectional area.
-
-Since all members in my initial design have the same material and cross sectional area, the expression can be simplified to
-
-$$
-\delta_D=\frac{1}{EA}\sum N_i n_i L_i
-$$
-
-<!-- Insert virtual load diagram and whiteboard calculations here. -->
-
-| Members | N (kN) | n | Length (m) | Total NnL (kN·m) |
+| Members | Actual force N (kN) | Virtual coefficient n | Length (m) | Combined NnL (kN·m) |
 |---|---:|---:|---:|---:|
-| AB, FG | 0 | 0 | 2.0 | 0 |
-| BC, EF | 5.000 | 0.4 | 2.0 | 8.000 |
-| CD, DE | 8.000 | 0.8 | 2.0 | 25.600 |
-| HI, MN | −5.000 | −0.4 | 2.0 | 8.000 |
-| IJ, LM | −8.000 | −0.8 | 2.0 | 25.600 |
-| JK, KL | −9.000 | −1.2 | 2.0 | 43.200 |
-| AH, GN | −6.250 | −0.5 | 2.5 | 15.625 |
-| BI, FM | −3.750 | −0.5 | 2.5 | 9.375 |
-| CJ, EL | −1.250 | −0.5 | 2.5 | 3.125 |
+| AB, FG | 0 | 0 | 2 | 0 |
+| BC, EF | 5 | 0.4 | 2 | 8.000 |
+| CD, DE | 8 | 0.8 | 2 | 25.600 |
+| HI, MN | -5 | -0.4 | 2 | 8.000 |
+| IJ, LM | -8 | -0.8 | 2 | 25.600 |
+| JK, KL | -9 | -1.2 | 2 | 43.200 |
+| AH, GN | -6.25 | -0.5 | 2.5 | 15.625 |
+| BI, FM | -3.75 | -0.5 | 2.5 | 9.375 |
+| CJ, EL | -1.25 | -0.5 | 2.5 | 3.125 |
 | DK | 0 | 0 | 2.5 | 0 |
-| HB, NF | 8.004 | 0.6403 | 3.2016 | 32.816 |
-| IC, ME | 4.802 | 0.6403 | 3.2016 | 19.690 |
-| JD, LD | 1.601 | 0.6403 | 3.2016 | 6.563 |
+| HB, FN | 8.004 | 0.6403 | 3.2016 | 32.816 |
+| IC, EM | 4.802 | 0.6403 | 3.2016 | 19.690 |
+| JD, DL | 1.601 | 0.6403 | 3.2016 | 6.563 |
 | Total | | | | 197.594 |
 
-The last column accounts for the number of members in each symmetrical pair.
-
-For example, the contribution from members JK and KL is
+As an example, the two center top chord members together contribute
 
 $$
 2(-9)(-1.2)(2)=43.2\ \mathrm{kN\cdot m}
 $$
 
-Substituting the elastic modulus and cross sectional area of the selected steel members gives
+Every member has the same modulus and area in the first design, so E and A come out of the sum.
 
 $$
 \begin{aligned}
-\delta_D&=\frac{197.594\times10^3}
-{(200\times10^9)(564\times10^{-6})}\\[8pt]
-&=0.00175172\ \mathrm{m}\\[8pt]
-&=1.752\ \mathrm{mm}
+\delta_D&=\frac{197.594\times10^3}{(200\times10^9)(564\times10^{-6})}\\
+&=1.752\ \mathrm{mm}\quad\text{downward}
 \end{aligned}
 $$
 
-The resulting displacement is downward and is approximately 7% of the maximum allowable deflection.
+That's far below the 25 mm limit. Between the safety factors and this deflection, the first bridge was clearly stronger and stiffer than it needed to be for pedestrian loading. So the next question was how much material I could take out and still meet both requirements.
 
-| Parameter | Value |
+## Design Iterations and Mass Optimization
+
+First I added up the length of every member in one truss and used it to get the mass of the original design.
+
+$$
+\begin{aligned}
+L_{\mathrm{total}}&=12(2)+7(2.5)+6(3.2016)\\
+&\approx60.7096\ \mathrm{m}\\
+m_{\mathrm{initial}}&=2\rho AL_{\mathrm{total}}\\
+&=2(7850)(564\times10^{-6})(60.7096)\\
+&\approx537.57\ \mathrm{kg}
+\end{aligned}
+$$
+
+I kept the same truss layout and just tried smaller square tubes. For every iteration I included the weight of the truss members by putting half of each member's weight on each of its end joints.
+
+$$
+W_i=\rho A_i L_i g
+$$
+
+For example, in the second iteration I dropped every member to a 40 mm by 40 mm tube with a 2 mm wall.
+
+$$
+\begin{aligned}
+A&=40^2-36^2=304\ \mathrm{mm^2}\\
+I&=\frac{40^4-36^4}{12}=73365.33\ \mathrm{mm^4}\\
+m&=2(7850)(304\times10^{-6})(60.7096)\\
+&=289.75\ \mathrm{kg}\\
+A_y=G_y&=\frac{15+289.75(9.81)/(2\times1000)}{2}\\
+&=8.211\ \mathrm{kN}
+\end{aligned}
+$$
+
+The weight that lands on joint A from the members next to it is
+
+$$
+W_A=\frac{7850(304\times10^{-6})(9.81)(2+2.5)}{2\times1000}=0.05267\ \mathrm{kN}
+$$
+
+Vertical equilibrium at that joint then gives
+
+$$
+\begin{aligned}
+F_{AH}&=-(8.2106-1.25-0.05267)\\
+&=-6.908\ \mathrm{kN}\\
+P_{cr}&=\frac{\pi^2(200000)(73365.33)}{2500^2}\\
+&=23.17\ \mathrm{kN}\\
+FS_b&=\frac{23.17}{6.908}=3.354
+\end{aligned}
+$$
+
+The max displacement for this design is 3.561 mm, and the midspan deck displacement is 3.558 mm.
+
+<figure><img src="{{ '/assets/images/pedestrian-bridge/IMG_1232.jpeg' | relative_url }}" alt="Initial mass and representative design iteration calculations" style="width:100%; border-radius:4px;"><figcaption style="text-align:center; font-size:0.85rem; color:#777;">Figure 11. Initial mass calculation and representative 40 × 40 × 2 mm design iteration. The support reaction equation is written with its full unit conversion above.</figcaption></figure>
+
+Doing that by hand for every design would take forever, so I repeated the analysis numerically. I used a planar stiffness matrix model to solve for displacements and axial forces, with member weights included in the nodal loads. The [Python analysis script]({{ '/assets/images/pedestrian-bridge/bridge_analysis.py' | relative_url }}) reproduces all of these results.
+
+| Iteration | Square tube dimensions (mm) | Mass (kg) | Minimum FS | Maximum deflection (mm) |
+|---|---|---:|---:|---:|
+| 1 | 50 × 50 × 3 | 537.57 | 8.814 | 2.063 |
+| 2 | 40 × 40 × 2 | 289.75 | 3.354 | 3.561 |
+| 3 | 35 × 35 × 2 | 251.63 | 2.227 | 4.054 |
+| 4 | 30 × 30 × 2 | 213.50 | 1.380 | 4.722 |
+| 5 | Variable sections | 176.19 | 2.286 | 5.587 |
+
+All five of these include the self weight of the longitudinal trusses. Iteration 4 taught me the most. Its deflection was still under the limit, but the buckling safety factor fell below 2. That made me rethink using the same size for every member. Plenty of members are in tension, so there's no reason to size those for buckling like the compression members.
+
+## Final Bridge Design and Verification
+
+For iteration 5, I used four different cross sections based on how much load each member carries. The compression members kept the larger sections, and the tension members got the smaller ones.
+
+<figure><img src="{{ '/assets/images/pedestrian-bridge/IMG_1233.jpeg' | relative_url }}" alt="Optimized truss with color coded member sizes" style="width:100%; border-radius:4px;"><figcaption style="text-align:center; font-size:0.85rem; color:#777;">Figure 12. Final member sizing using four different square hollow sections. The span and overall geometry remain the same as the initial dimensioned drawings.</figcaption></figure>
+
+| Members | Section (mm) |
+|---|---|
+| AB, BC, CD, DE, EF, FG | 20 × 20 × 2 |
+| HB, IC, JD, DL, EM, FN | 20 × 20 × 2 |
+| HI, MN | 30 × 30 × 2 |
+| IJ, JK, KL, LM | 35 × 35 × 2 |
+| AH, GN | 35 × 35 × 2 |
+| BI, FM | 30 × 30 × 2 |
+| CJ, EL | 25 × 25 × 2 |
+| DK | 20 × 20 × 2 |
+
+| Section (mm) | Area (mm²) | Second moment of area (mm⁴) | Total length per truss (m) |
+|---|---:|---:|---:|
+| 20 × 20 × 2 | 144 | 7872 | 33.7094 |
+| 25 × 25 × 2 | 184 | 16345.33 | 5 |
+| 30 × 30 × 2 | 224 | 29418.67 | 9 |
+| 35 × 35 × 2 | 264 | 48092 | 13 |
+
+The span, height, width and panel spacing didn't change, so the dimensioned side and top views below still apply to the final design. The transverse framing and deck are only conceptual and aren't sized in this analysis.
+
+<figure><img src="{{ '/assets/images/pedestrian-bridge/IMG_1214.jpeg' | relative_url }}" alt="Dimensioned side and top views applicable to the final bridge" style="width:100%; border-radius:4px;"><figcaption style="text-align:center; font-size:0.85rem; color:#777;">Figure 13. Dimensioned side and top views applicable to the final design. Read together with the optimized member sizing in Figure 12.</figcaption></figure>
+
+The areas aren't uniform anymore, so I got the mass by adding up each member's contribution.
+
+$$
+\begin{aligned}
+m_{\mathrm{final}}&=2\rho\sum_{i=1}^{25}A_iL_i\\
+&=2(7850)(10^{-6})[144(33.7094)\\
+&\quad+184(5)+224(9)+264(13)]\\
+&=176.19\ \mathrm{kg}\\[8pt]
+\%\ \mathrm{reduction}&=\frac{537.57-176.19}{537.57}(100)\\
+&=67.23\%
+\end{aligned}
+$$
+
+The two longitudinal trusses weigh 1.7284 kN together. Adding that in gives the updated support reactions.
+
+$$
+\begin{aligned}
+W_{\mathrm{truss}}&=15+\frac{1.7284}{2}=15.8642\ \mathrm{kN}\\
+A_y=G_y&=7.9321\ \mathrm{kN}
+\end{aligned}
+$$
+
+| Joints | Additional downward self weight per joint (kN) |
 |---|---:|
-| Calculated vertical deflection | 1.752 mm |
-| Maximum allowable deflection | 25 mm |
-| Percentage of allowable deflection | 7.01% |
+| A, G | 0.03650 |
+| B, F | 0.06149 |
+| C, E | 0.05764 |
+| D | 0.07154 |
+| H, N | 0.06041 |
+| I, M | 0.07689 |
+| J, L | 0.07612 |
+| K | 0.05452 |
 
-The initial bridge design is considerably stiffer than required under the pedestrian load. Combined with the large factors of safety obtained in the stress and buckling analysis, this suggests that the structure could be made lighter by reducing the cross sectional dimensions of selected members.
+With that, I recalculated the internal forces and checked yielding and Euler buckling for every member. Negative forces are compression, and the safety factors come from
 
-These results do not yet account for the weight of the structural members. The deflection will be recalculated after including self weight and selecting the final member dimensions.
+$$
+FS_{y,i}=\frac{\sigma_y A_i}{|N_i|},\qquad FS_{b,i}=\frac{\pi^2EI_i}{(KL_i)^2|N_i|}
+$$
+
+The buckling check only applies to compression members. The model assumes linear elastic axial deformation and a pinned effective length of one panel for each member.
+
+| Members | Force (kN) | Yield FS | Buckling FS |
+|---|---:|---:|---:|
+| AB, FG | 0 | N/A | N/A |
+| BC, EF | 5.268 | 9.43 | N/A |
+| CD, DE | 8.426 | 5.90 | N/A |
+| HI, MN | -5.268 | 14.67 | 2.76 |
+| IJ, LM | -8.426 | 10.81 | 2.82 |
+| JK, KL | -9.476 | 9.61 | 2.50 |
+| AH, GN | -6.646 | 13.71 | 2.29 |
+| BI, FM | -4.024 | 19.21 | 2.31 |
+| CJ, EL | -1.389 | 45.70 | 3.72 |
+| DK | -0.055 | 911.19 | 45.60 |
+| HB, FN | 8.433 | 5.89 | N/A |
+| IC, EM | 5.054 | 9.83 | N/A |
+| JD, DL | 1.682 | 29.55 | N/A |
+
+AH and GN are the critical members. Using their final dimensions and the updated compressive force:
+
+$$
+\begin{aligned}
+I&=\frac{35^4-31^4}{12}=48092\ \mathrm{mm^4}\\
+P_{cr}&=\frac{\pi^2(200000)(48092)}{2500^2}\\
+&=15.189\ \mathrm{kN}\\
+FS_{\min}&=\frac{15.189}{6.6456}=2.286>2
+\end{aligned}
+$$
+
+I also redid the vertical displacement using each member's own area. The center of the deck moves 5.582 mm, and the biggest vertical displacement of any joint is 5.587 mm at joint K.
+
+$$
+\begin{aligned}
+\delta_D&=\sum_{i=1}^{25}\frac{N_i n_i L_i}{EA_i}=5.582\ \mathrm{mm}\\
+\delta_{\max}&=5.587\ \mathrm{mm}<25\ \mathrm{mm}
+\end{aligned}
+$$
+
+<figure><img src="{{ '/assets/images/pedestrian-bridge/IMG_1234.jpeg' | relative_url }}" alt="Final mass and structural verification calculations" style="width:100%; border-radius:4px;"><figcaption style="text-align:center; font-size:0.85rem; color:#777;">Figure 14. Final mass reduction, updated reactions and structural verification.</figcaption></figure>
+
+| Parameter | Initial design | Final design |
+|---|---:|---:|
+| Span (m) | 12 | 12 |
+| Height (m) | 2.5 | 2.5 |
+| Width (m) | 2 | 2 |
+| Total pedestrian load (kN) | 30 | 30 |
+| Longitudinal truss mass (kg) | 537.57 | 176.19 |
+| Minimum safety factor | 8.814 | 2.286 |
+| Maximum vertical deflection (mm) | 2.063 | 5.587 |
+| Mass reduction | 0% | 67.23% |
+
+Both designs include the self weight of the longitudinal trusses. The final design meets the minimum safety factor of 2 and stays well under the 25 mm displacement limit.
+
+## Reflection
+
+The thing that stuck with me most was how much material came off the original design before it hit any of the limits. With safety factors that high, the first bridge looked great, but for a weight-optimization problem it was really just overbuilt. As I shrank the members, buckling ended up being the limit, not yielding or deflection.
+
+Sizing each member for its own load took about 361 kg off the combined weight of the longitudinal trusses while still meeting the safety factor and deflection limits in the planar model. It's the lightest of the designs I tried, but I haven't proven it's the true minimum.
+
+If I kept working on this, I'd build a 3D CAD model and look at how the two trusses interact through the deck and lateral bracing. This analysis assumes ideal pin joints, sharp-cornered tubes and sideways restraint at every panel joint. It also leaves out the mass of the deck, connections and transverse bracing. Local buckling, bending in the members, vibration and out-of-plane stability would all need a closer look before anyone built this.
+
+Material reference: [Steel Tube Institute — ASTM A500 structural tubing](https://steeltubeinstitute.org/resources/astm-a500/).
