@@ -60,7 +60,7 @@ m+r&=2j\\
 \end{aligned}
 $$
 
-It checks out. The triangulated layout with a pin and a roller makes the truss stable in its plane and statically determinate.
+It checks out. The triangulated layout with a pin and a roller makes the truss stable in its plane and statically determinate. The design is also rigid, symmetric about the centerline of the bridge, and built from straight members joined by idealized pin joints, which is what the assignment asks for.
 
 ## Loading and Support Reactions
 
@@ -357,6 +357,8 @@ All four include the self weight of the longitudinal trusses. Iteration 4 is the
 
 My final design is iteration 3, a 35 × 35 × 2 mm square tube for every member. The span, height, width and panel spacing are the same as the initial design, so the dimensioned drawings in Figure 2 still apply. The deck and transverse framing are only conceptual and aren't sized in this analysis.
 
+<figure><img src="{{ '/assets/images/pedestrian-bridge/IMG_1214.jpeg' | relative_url }}" alt="Final design side and top views with dimensions" style="width:100%; border-radius:4px;"><figcaption style="text-align:center; font-size:0.85rem; color:#777;">Figure 12. Final design. The dimensions are the same as Figure 2, and every member is a 35 × 35 × 2 mm square tube.</figcaption></figure>
+
 The section properties are
 
 $$
@@ -387,7 +389,20 @@ A_y=G_y&=8.1171\ \mathrm{kN}
 \end{aligned}
 $$
 
-The critical members are AH and GN. The weight that lands on joint A and the resulting force in AH are
+Every member is the same size, so the compression members with the biggest force and the longest length are the ones most likely to buckle. To see which one governs, I used the pedestrian-only forces from the member force table and checked each compression member. The 2 m chord members have a critical load of 23.73 kN, and the 2.5 m verticals have 15.189 kN.
+
+| Members | Length (m) | Force (kN) | P_cr (kN) | Buckling FS |
+|---|---:|---:|---:|---:|
+| AH, GN | 2.5 | -6.25 | 15.189 | 2.43 |
+| BI, FM | 2.5 | -3.75 | 15.189 | 4.05 |
+| CJ, EL | 2.5 | -1.25 | 15.189 | 12.15 |
+| HI, MN | 2 | -5.00 | 23.73 | 4.75 |
+| IJ, LM | 2 | -8.00 | 23.73 | 2.97 |
+| JK, KL | 2 | -9.00 | 23.73 | 2.64 |
+
+AH and GN have the lowest safety factor. The center top chord members (JK and KL) carry the biggest force, but they're shorter, so they come in second. Self weight adds about 8% to every force, so each of these factors drops by a similar amount. That's why AH ends up at 2.227 below. Yielding is never close. Even the 9 kN in JK is only about 34 MPa on a 264 mm² section, compared to the 345 MPa yield strength.
+
+The weight that lands on joint A and the resulting force in AH, now including self weight, are
 
 $$
 \begin{aligned}
@@ -422,12 +437,19 @@ That clears the required factor of safety of 2. The largest vertical displacemen
 
 Both designs include the self weight of the longitudinal trusses. The final design meets the minimum safety factor of 2 and stays well under the 25 mm displacement limit.
 
+## Engineering Recommendations
+
+- **Use 35 × 35 × 2 mm square tube throughout as the baseline.** It's the lightest uniform section I tried that meets the factor of safety and deflection requirements.
+- **Try different sections for different members.** The tension members don't have a buckling problem, so they could probably be smaller, while the compression members like AH and GN could stay at 35 × 35 × 2. That would likely save more weight.
+- **Design the joints, deck and bracing.** This analysis treats the joints as ideal pins and leaves out the deck, connections and transverse bracing, so their mass and strength would need to be added.
+- **Build a 3D model.** It would show how the two trusses work together through the deck and bracing, and it would let me check out-of-plane stability.
+
 ## Reflection
 
 What stuck with me most was how much material came off the original design before it hit any of the limits. With safety factors that high, the first bridge looked great, but for a weight-optimization problem it was really just overbuilt. As I shrank the members, buckling ended up being the limit, not yielding or deflection.
 
-Dropping from 50 × 50 × 3 to 35 × 35 × 2 took about 286 kg off the combined weight of the longitudinal trusses while still meeting the safety factor and deflection limits in the planar model. It's the lightest of the uniform designs I tried, but I haven't proven it's the true minimum. Since a lot of the members are in tension and don't have a buckling problem, using different sections for different members could probably save even more weight, and that's the first thing I'd try next.
+Dropping from 50 × 50 × 3 to 35 × 35 × 2 took about 286 kg off the combined weight of the longitudinal trusses while still meeting the safety factor and deflection limits in the planar model. It's the lightest of the uniform designs I tried, but I haven't proven it's the true minimum.
 
-If I kept working on this, I'd also build a 3D CAD model and look at how the two trusses interact through the deck and lateral bracing. This analysis assumes ideal pin joints, sharp-cornered tubes and sideways restraint at every panel joint. It also leaves out the mass of the deck, connections and transverse bracing. Local buckling, bending in the members, vibration and out-of-plane stability would all need a closer look before anyone built this.
+This analysis assumes ideal pin joints, sharp-cornered tubes and sideways restraint at every panel joint. It also leaves out the mass of the deck, connections and transverse bracing. Local buckling, bending in the members, vibration and out-of-plane stability would all need a closer look before anyone built this.
 
 Material reference: [Steel Tube Institute — ASTM A500 structural tubing](https://steeltubeinstitute.org/resources/astm-a500/).
