@@ -455,7 +455,6 @@ Self weight adds roughly 8% to the chord forces and 9% to AH, and a larger perce
 
 <p class="cap">Table 7. Initial and final design, both including self weight</p>
 
-<!-- SKETCH IDEA: a small plot of mass vs. minimum factor of safety for the four iterations (data from Table 4) would show how quickly the margin runs out. Another option is the four tube cross sections drawn to scale, labeled with their factor of safety. -->
 
 ## What I'd change
 
@@ -470,6 +469,5 @@ If I kept going, I'd:
 - Build a 3D model to see how the two trusses work together and check out-of-plane stability.
 - Look at local buckling, bending in the members and vibration, none of which I checked here.
 
-<!-- SKETCH IDEA: a rough sketch of how the deck and transverse bracing would tie the two trusses together, labeled conceptual, would show the part of the bridge this analysis leaves out. -->
 
 Material reference: [Steel Tube Institute, ASTM A500 structural tubing](https://steeltubeinstitute.org/resources/astm-a500/).
