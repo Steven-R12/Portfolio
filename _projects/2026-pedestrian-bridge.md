@@ -279,7 +279,7 @@ $$
 \end{aligned}
 $$
 
-That's far below the 25 mm limit. Between the safety factors and this deflection, the first bridge was clearly stronger and stiffer than it needed to be for pedestrian loading. So the next question was how much material I could take out and still meet both requirements.
+This 1.752 mm is the midspan deflection under the pedestrian load only, which is what the unit-load sum above gives. The 2.063 mm in the iteration tables later is for the same bridge with member self weight added, so it's a little larger. Either way it's far below the 25 mm limit. Between the safety factors and this deflection, the first bridge was clearly stronger and stiffer than it needed to be for pedestrian loading. So the next question was how much material I could take out and still meet both requirements.
 
 ## Design Iterations and Mass Optimization
 
@@ -351,7 +351,7 @@ I repeated the same steps for 35 × 35 × 2 and then 30 × 30 × 2, adding the m
 | 3 | 35 × 35 × 2 | 251.63 | 2.227 | 4.054 |
 | 4 | 30 × 30 × 2 | 213.50 | 1.380 | 4.722 |
 
-All four include the self weight of the longitudinal trusses. Iteration 4 is the one that taught me the most. Its deflection is still well under the limit at 4.722 mm, but the buckling safety factor falls to 1.380, which is below the required 2. That means 30 × 30 × 2 is too small for the compression members. Iteration 3 is the smallest of the uniform sections that still clears the limit, so that's the one I went with.
+All four include the self weight of the longitudinal trusses. Iteration 4 is the one that taught me the most. Its deflection is still well under the limit at 4.722 mm, but the buckling safety factor falls to 1.380, which is below the required 2. That means 30 × 30 × 2 is too small for the compression members. Iteration 3 is the smallest of the uniform sections I tried that still clears the limit, so that's the one I went with.
 
 ## Final Bridge Design and Verification
 
@@ -400,7 +400,7 @@ Every member is the same size, so the compression members with the biggest force
 | IJ, LM | 2 | -8.00 | 23.73 | 2.97 |
 | JK, KL | 2 | -9.00 | 23.73 | 2.64 |
 
-AH and GN have the lowest safety factor. The center top chord members (JK and KL) carry the biggest force, but they're shorter, so they come in second. Self weight adds about 8% to every force, so each of these factors drops by a similar amount. That's why AH ends up at 2.227 below. Yielding is never close. Even the 9 kN in JK is only about 34 MPa on a 264 mm² section, compared to the 345 MPa yield strength.
+AH and GN have the lowest safety factor. The center top chord members (JK and KL) carry the biggest force, but they're shorter, so they come in second. Self weight adds roughly 8% to the chord forces and 9% to AH, with a larger percentage increase in the lightly loaded verticals, so the safety factors of the heavily loaded members drop by a similar amount. That's why AH ends up at 2.227 below. Yielding is never close. Even the 9 kN in JK is only about 34 MPa on a 264 mm² section, compared to the 345 MPa yield strength.
 
 The weight that lands on joint A and the resulting force in AH, now including self weight, are
 
@@ -423,6 +423,38 @@ FS_{\min}&=\frac{15.189}{6.821}=2.227>2
 $$
 
 That clears the required factor of safety of 2. The largest vertical displacement of the truss is 4.054 mm, far below the 25 mm limit.
+
+The assignment asks for self weight in the final verification, so I checked every compression member, not just AH. The process is the same as the pedestrian case: each member's weight is split half and half onto its two end joints, and the method of joints is rerun with those small joint loads. I show joints A and H below as a representative, and the remaining joints follow the same steps working toward the center.
+
+$$
+\begin{aligned}
+w'&=\rho A g=7850(264\times10^{-6})(9.81)=0.02033\ \mathrm{kN/m}\\
+W_A&=0.0457\ \mathrm{kN}\\
+W_H&=\frac{0.02033(2.5+2+3.2016)}{2}=0.0783\ \mathrm{kN}\\
+R_{sw}&=\frac{1}{2}\left(\frac{251.63(9.81)}{2(1000)}\right)=0.6171\ \mathrm{kN}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\text{Joint A:}\qquad F_{AH,sw}&=-(0.6171-0.0457)=-0.5714\ \mathrm{kN}\\[6pt]
+\text{Joint H:}\qquad F_{HB,sw}&=\frac{0.5714-0.0783}{\sin\theta}=0.6315\ \mathrm{kN}\\
+F_{HI,sw}&=-F_{HB,sw}\cos\theta=-0.3945\ \mathrm{kN}
+\end{aligned}
+$$
+
+Adding these self-weight forces to the pedestrian forces gives the final compression forces and buckling factors of safety for every member.
+
+| Members | Length (m) | Pedestrian (kN) | Self weight (kN) | Total (kN) | P_cr (kN) | Buckling FS |
+|---|---:|---:|---:|---:|---:|---:|
+| AH, GN | 2.5 | -6.250 | -0.571 | -6.821 | 15.189 | 2.227 |
+| BI, FM | 2.5 | -3.750 | -0.394 | -4.145 | 15.189 | 3.665 |
+| CJ, EL | 2.5 | -1.250 | -0.197 | -1.447 | 15.189 | 10.50 |
+| HI, MN | 2 | -5.000 | -0.394 | -5.394 | 23.732 | 4.399 |
+| IJ, LM | 2 | -8.000 | -0.631 | -8.631 | 23.732 | 2.750 |
+| JK, KL | 2 | -9.000 | -0.710 | -9.710 | 23.732 | 2.444 |
+
+With self weight included, AH and GN still govern at 2.227, and every other compression member clears 2.0. Yielding is nowhere near governing: the largest compression is 9.710 kN in JK, which is 36.8 MPa, so the yield factor of safety is 345/36.8 = 9.38.
 
 | Parameter | Initial design | Final design |
 |---|---:|---:|
@@ -448,7 +480,7 @@ Both designs include the self weight of the longitudinal trusses. The final desi
 
 What stuck with me most was how much material came off the original design before it hit any of the limits. With safety factors that high, the first bridge looked great, but for a weight-optimization problem it was really just overbuilt. As I shrank the members, buckling ended up being the limit, not yielding or deflection.
 
-Dropping from 50 × 50 × 3 to 35 × 35 × 2 took about 286 kg off the combined weight of the longitudinal trusses while still meeting the safety factor and deflection limits in the planar model. It's the lightest of the uniform designs I tried, but I haven't proven it's the true minimum.
+Dropping from 50 × 50 × 3 to 35 × 35 × 2 took about 286 kg off the combined weight of the longitudinal trusses while still meeting the safety factor and deflection limits in the planar model. It's the lightest of the uniform designs I tried, but I haven't proven it's the true minimum. In the future, using different member sizes throughout the truss would probably reduce the mass by a lot. Right now every member is sized for the worst-case compression member (AH), even though most of the tension members and low-force members are carrying a small fraction of that load.
 
 This analysis assumes ideal pin joints, sharp-cornered tubes and sideways restraint at every panel joint. It also leaves out the mass of the deck, connections and transverse bracing. Local buckling, bending in the members, vibration and out-of-plane stability would all need a closer look before anyone built this.
 
