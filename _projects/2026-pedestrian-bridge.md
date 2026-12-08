@@ -357,7 +357,7 @@ All four include the self weight of the longitudinal trusses. Iteration 4 is the
 
 My final design is iteration 3, a 35 × 35 × 2 mm square tube for every member. The span, height, width and panel spacing are the same as the initial design, so the dimensioned drawings in Figure 2 still apply. The deck and transverse framing are only conceptual and aren't sized in this analysis.
 
-<figure><img src="{{ '/assets/images/pedestrian-bridge/IMG_1214.jpeg' | relative_url }}" alt="Final design side and top views with dimensions" style="width:100%; border-radius:4px;"><figcaption style="text-align:center; font-size:0.85rem; color:#777;">Figure 12. Final design. The dimensions are the same as Figure 2, and every member is a 35 × 35 × 2 mm square tube.</figcaption></figure>
+<figure><img src="{{ '/assets/images/pedestrian-bridge/IMG_1238.jpg' | relative_url }}" alt="Final design side and top views with dimensions" style="width:100%; border-radius:4px;"><figcaption style="text-align:center; font-size:0.85rem; color:#777;">Figure 12. Final design. The dimensions are the same as Figure 2, and every member is a 35 × 35 × 2 mm square tube.</figcaption></figure>
 
 The section properties are
 
